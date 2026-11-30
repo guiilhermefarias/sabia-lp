@@ -13,9 +13,6 @@ export const site = {
   // Contato manual: o grupo responde por e-mail a cada lead corporativo.
   linkAgendamento: null as string | null,
 
-  // O projeto ainda não tem LinkedIn nem site próprio.
-  linkedin: null as string | null,
-
   vinculoAcademico:
     "Projeto acadêmico em fase de validação, vinculado ao MBA em AI Leadership da FIAP, sem operação comercial.",
 } as const;

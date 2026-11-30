@@ -1,13 +1,15 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
 
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_ALLOW_INDEXING: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,6 +17,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npx tsc --noEmit
-      - run: npm run build
+      - name: Tipos
+        run: npm run typecheck
+      - name: Lint (inclui acessibilidade)
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Lighthouse mobile (falha abaixo de 90)
+        run: npx --yes @lhci/cli@0.15 autorun

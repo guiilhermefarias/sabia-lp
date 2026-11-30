@@ -1,46 +1,9 @@
 @import "tailwindcss";
 
-/* Direção visual A: off-white quente, tinta marrom e um acento ferrugem.
-   Sem modo escuro, sem gradiente: ver CLAUDE.md. */
-@theme {
-  --color-fundo: #f7f3ec;
-  --color-superficie: #eee7da;
-  --color-linha: #d9cfbf;
-  --color-tinta: #2a211c;
-  --color-tinta-suave: #5c4f45;
-  --color-ferrugem: #a8431f;
-  --color-ferrugem-escura: #8a3517;
-
-  --font-titulo: var(--font-fraunces), Georgia, serif;
-  --font-texto: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
-}
+/* Cores e fontes entram na Fase 1, com a direção visual escolhida pelo grupo.
+   Sem modo escuro: está fora de escopo. */
 
 html {
-  /* Piso de 17px para o corpo de texto: parte do público é mais velha. */
+  /* Piso de 17px para o corpo de texto: o público é maduro. */
   font-size: 17px;
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-body {
-  background: var(--color-fundo);
-  color: var(--color-tinta);
-  font-family: var(--font-texto);
-  line-height: 1.6;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-ferrugem);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* No cartão escuro o foco ferrugem não tem contraste suficiente. */
-.sobre-escuro :focus-visible {
-  outline-color: var(--color-fundo);
 }
