@@ -1,6 +1,10 @@
+import { Faixa } from "@/components/ui/Faixa";
+import { copy } from "@/content/copy";
 import { ComoFunciona } from "@/components/sections/ComoFunciona";
 import { Confidencialidade } from "@/components/sections/Confidencialidade";
+import { CtaFinal } from "@/components/sections/CtaFinal";
 import { Faq } from "@/components/sections/Faq";
+import { Fatos } from "@/components/sections/Fatos";
 import { Hero } from "@/components/sections/Hero";
 import { OQueE } from "@/components/sections/OQueE";
 import { Preco } from "@/components/sections/Preco";
@@ -15,7 +19,9 @@ export default function Home() {
     <>
       <Hero />
       <main id="conteudo">
+        <Fatos />
         <Problema />
+        <Faixa id="faixa-vivencia" texto={copy.faixas.vivencia} />
         <ComoFunciona />
         <OQueE />
         <Confidencialidade />
@@ -23,6 +29,7 @@ export default function Home() {
         <Preco />
         <TresCaminhos />
         <Faq />
+        <CtaFinal />
       </main>
       <Rodape />
     </>

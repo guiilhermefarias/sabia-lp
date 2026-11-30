@@ -19,15 +19,49 @@ export const copy = {
     ctaPrimario: "Quero conversar com alguém",
     ctaMentor: "Sou profissional experiente e quero aconselhar",
     ctaEmpresa: "Quero levar para minha empresa",
+    // Exemplos de decisão exibidos como cartões ao lado da headline.
+    // São exemplos, não relatos de pessoas reais.
+    decisoesRotulo: "Decisões que muita gente carrega sozinha",
+    decisoes: [
+      "Aceito a proposta ou fico onde estou?",
+      "Saio da sociedade ou insisto mais um ano?",
+      "Mudo de área aos 45?",
+      "Vendo a empresa que eu construí?",
+    ],
+  },
+
+  // Números do formato da sessão (não são dados de pesquisa).
+  fatos: {
+    rotulo: "O formato, em três números",
+    itens: [
+      {
+        numero: "40",
+        unidade: "minutos",
+        texto: "de conversa individual, por vídeo",
+      },
+      {
+        numero: "2",
+        unidade: "pessoas",
+        texto: "indicadas no máximo, com justificativa por escrito",
+      },
+      {
+        numero: "1",
+        unidade: "decisão",
+        texto: "a sua, tratada em sigilo",
+      },
+    ],
   },
 
   problema: {
     titulo: "A resposta você já tem. Falta a consequência.",
+    abertura:
+      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Prós, contras, frameworks.",
+    // Frase em destaque, em letras grandes.
+    destaque: "Tudo correto. E nada que te ajude a dormir.",
     paragrafos: [
-      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Prós, contras, frameworks. Tudo correto e nada que te ajude a dormir.",
       "O que falta não é informação. É alguém que já aceitou aquela proposta, já abriu mão daquela sociedade, já mudou de área aos 45, e sabe o que ninguém escreve: o que dói depois, o que parecia grande e não era, o que parecia pequeno e custou caro.",
-      "Essa pessoa existe. Ela só não está acessível para você.",
     ],
+    fecho: "Essa pessoa existe. Ela só não está acessível para você.",
     dadosTitulo: "O que ouvimos na nossa pesquisa",
     // Quais dados de pesquisa.ts aparecem neste bloco, na ordem.
     dadosIds: [
@@ -36,6 +70,18 @@ export const copy = {
       "lacuna-vivencia",
       "encontrou-vivencia",
     ],
+  },
+
+  // Faixas de destaque entre as seções: uma frase curta, em letras grandes.
+  faixas: {
+    vivencia: "Ninguém escreve o que dói depois. Quem viveu, conta.",
+  },
+
+  ctaFinal: {
+    titulo: "Você não precisa decidir sozinho.",
+    texto:
+      "Conte a decisão que está tirando o seu sono. Nada é cobrado, e o que você escrever fica em sigilo.",
+    cta: "Quero conversar com alguém",
   },
 
   pesquisa: {

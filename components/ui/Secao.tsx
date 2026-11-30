@@ -33,7 +33,7 @@ export function Secao({
         {titulo ? (
           <h2
             id={tituloId}
-            className="font-titulo mb-8 text-3xl leading-tight font-medium text-balance md:text-4xl"
+            className="font-titulo mb-8 text-4xl leading-[1.1] font-medium text-balance md:text-5xl"
           >
             {titulo}
           </h2>
