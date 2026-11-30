@@ -1,9 +1,54 @@
 @import "tailwindcss";
 
-/* Cores e fontes entram na Fase 1, com a direção visual escolhida pelo grupo.
-   Sem modo escuro: está fora de escopo. */
+/* Direção visual B, "escritório sóbrio": off-white neutro, verde-petróleo
+   como cor principal e âmbar como acento. Sem modo escuro e sem gradiente. */
+@theme {
+  --color-fundo: #f6f4ef;
+  --color-superficie: #edeae2;
+  --color-linha: #d8d3c7;
+  --color-tinta: #1b2422;
+  --color-tinta-suave: #535e5b;
+  --color-petroleo: #134b49;
+  --color-petroleo-escuro: #0d3836;
+  --color-ambar: #c98a2b;
+  --color-ambar-claro: #edbe6a;
+
+  --font-titulo: var(--font-newsreader), Georgia, serif;
+  --font-texto: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+}
 
 html {
   /* Piso de 17px para o corpo de texto: o público é maduro. */
   font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-petroleo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Sobre o verde-petróleo, o foco precisa ser claro para ter contraste. */
+.sobre-escuro :focus-visible {
+  outline-color: var(--color-ambar-claro);
+}
+
+/* Tratamento único das fotos: mesma temperatura e contraste em todas,
+   para não parecerem colhidas de lugares diferentes. */
+.foto img {
+  filter: saturate(0.82) contrast(1.04) sepia(0.08);
 }

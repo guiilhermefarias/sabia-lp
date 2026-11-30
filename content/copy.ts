@@ -8,12 +8,6 @@
 // - Faixa de preço nunca é apresentada como preço vigente.
 
 export const copy = {
-  // Página provisória, até a Fase 1 entrar no ar.
-  emConstrucao: {
-    selo: "Projeto em validação. Nada está à venda.",
-    texto: "Página em construção.",
-  },
-
   hero: {
     selo: "Projeto em validação. Nada está à venda.",
     headline: "Antes de decidir, converse com quem já passou por isso.",
@@ -179,7 +173,77 @@ export const copy = {
       "Pequenos negócios que receberam mentoria sobreviveram mais de cinco anos em {e1Sobreviveram} dos casos, o dobro da taxa dos não mentorados, segundo levantamento da U.S. Small Business Administration. E um terço dos empreendedores bem-sucedidos contou com mentor, contra {e5Fracassaram} dos que fracassaram.",
   },
 
-  // PENDENTE (Fase 1): o briefing não traz copy para a seção "para empresas",
-  // para os três cartões de caminho nem para as respostas do FAQ.
-  // Os rascunhos entram na Fase 1, marcados para revisão do grupo.
+  // ---------------------------------------------------------------------
+  // RASCUNHOS PARA REVISÃO DO GRUPO
+  // O briefing não traz copy para os trechos abaixo. Foram escritos na
+  // Fase 1 e precisam de aprovação. As respostas do FAQ estão em faq.ts.
+  // ---------------------------------------------------------------------
+
+  blocoMentoriaTitulo: "Quem decide com um mentor erra menos.",
+
+  paraEmpresas: {
+    rotulo: "Para empresas",
+    titulo: "Um conselheiro de fora para quem lidera aí dentro.",
+    paragrafos: [
+      "Quem lidera costuma decidir sozinho. Dentro da empresa, quase nunca existe alguém com quem falar sobre a decisão sem que isso vire política interna.",
+      "O SabIA indica, caso a caso, uma pessoa de fora que já viveu a mesma situação. A conversa é individual, sigilosa e pontual.",
+      "Ainda não temos produto corporativo nem preço. Queremos 20 minutos para entender o desafio de liderança da sua empresa.",
+    ],
+    cta: "Pedir uma conversa de 20 minutos",
+  },
+
+  caminhos: {
+    titulo: "Três formas de participar",
+    subtitulo:
+      "Escolha a que descreve você. Nenhum cadastro gera cobrança ou compromisso.",
+    // Aviso temporário. Sai quando os formulários entrarem, na Fase 3.
+    formularioEmBreve: "O formulário entra no ar em breve.",
+    demanda: {
+      titulo: "Tenho uma decisão difícil pela frente",
+      texto:
+        "Conte a situação e diga quanto uma conversa dessas valeria para você.",
+    },
+    mentor: {
+      titulo: "Já vivi decisões assim",
+      texto:
+        "Quero aconselhar quem está passando pelo que eu já passei, e saber em que condições.",
+    },
+    empresa: {
+      rotulo: "Para empresas",
+      titulo: "Quero levar para minha empresa",
+      texto:
+        "Conselheiros externos para as lideranças, indicados caso a caso. Peça uma conversa de 20 minutos com o grupo.",
+    },
+  },
+
+  faqTitulo: "Perguntas frequentes",
+
+  rodape: {
+    privacidade:
+      "Seus dados são usados apenas nesta pesquisa e para falar com você sobre o projeto. Não são vendidos nem compartilhados.",
+    encarregado: "Encarregado de dados:",
+  },
+
+  // Texto dos créditos de fonte. Usado pelo componente FonteDado.
+  fontes: {
+    pesquisa:
+      "Pesquisa própria do grupo, {base}, {data}. Amostra pequena e exploratória.",
+    desk: "Fonte: {fonte}.",
+    natureza: {
+      4: "Previsão de consultoria de tendências.",
+      5: "Dado de compilação de mercado, não revisado por pares.",
+    },
+    ressalva: "Ressalva:",
+  },
+
+  acessibilidade: {
+    pularParaConteudo: "Pular para o conteúdo",
+  },
+
+  // Avisos que só aparecem em desenvolvimento, nunca em produção.
+  dev: {
+    pendente: "PENDENTE: confirmar com o grupo",
+    emailEncarregado:
+      "Falta o e-mail do encarregado de dados em content/site.ts.",
+  },
 } as const;

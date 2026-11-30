@@ -178,7 +178,7 @@ npm run build      # build de produção
 ## Fases
 
 - [x] Fase 0: repositório, Vercel conectada, CI, estrutura, este arquivo. Falta só ligar a proteção da `main` nas configurações do GitHub.
-- [ ] Fase 1: seções estáticas, big numbers com crédito, imagens registradas.
+- [x] Fase 1: seções estáticas, big numbers com crédito, imagens registradas.
 - [ ] Fase 2: protótipo navegável de nove telas.
 - [ ] Fase 3: Supabase, três formulários, Server Actions, antibot, aviso de lead corporativo.
 - [ ] Fase 4: eventos e `/painel` com H1 a H8 e CSV.
@@ -186,6 +186,8 @@ npm run build      # build de produção
 
 ## Decisões já tomadas
 
+- Direção visual B, "escritório sóbrio": off-white neutro, verde-petróleo como cor principal e âmbar como acento, Newsreader nos títulos e Source Sans 3 no texto. Cores em `app/globals.css`. O âmbar não tem contraste para texto sobre fundo claro: use só em filetes e, como texto, apenas sobre o verde-petróleo.
+- O verde-petróleo aparece como fundo só no caminho corporativo (seção "para empresas" e cartão), como destaque próprio. O resto da página é claro.
 - Domínio: subdomínio da Vercel.
 - Caminho corporativo: contato manual, sem link de agendamento.
 - Fotografia de banco de imagens aprovada, nos termos da seção "Imagens".
@@ -199,7 +201,9 @@ npm run build      # build de produção
 
 ## Pendências
 
-- Direção visual: três propostas feitas (A editorial quente, B escritório sóbrio em verde-petróleo e âmbar, C família única sem serifa). Recomendação: B. Aguardando escolha.
+- Liberar os previews da Vercel para o grupo: desligar "Vercel Authentication" em Settings > Deployment Protection (configuração da conta do Guilherme).
+- Links do rodapé para `/privacidade`, `/excluir-dados` e `/aprendizados` entram na Fase 5, junto com as páginas.
+- O CTA "Ver como funciona" do hero aponta para `#como-funciona` até o protótipo existir (Fase 2).
 - E-mail do encarregado de dados e e-mail que recebe os leads corporativos (`content/site.ts`).
 - Usuários do GitHub de Aline, Eduardo e Marcelo, para adicionar como colaboradores.
 - Definição de "perfil qualificado" em H4. Proposta: aceita o repasse e tem 10 anos ou mais de experiência.

@@ -1,12 +1,39 @@
-import { copy } from "@/content/copy";
-import { site } from "@/content/site";
+import { BlocoLacuna } from "@/components/sections/BlocoLacuna";
+import { BlocoMentoria } from "@/components/sections/BlocoMentoria";
+import { ComoFunciona } from "@/components/sections/ComoFunciona";
+import { Confidencialidade } from "@/components/sections/Confidencialidade";
+import { Faq } from "@/components/sections/Faq";
+import { Hero } from "@/components/sections/Hero";
+import { OQueE } from "@/components/sections/OQueE";
+import { ParaEmpresas } from "@/components/sections/ParaEmpresas";
+import { PorQuePessoa } from "@/components/sections/PorQuePessoa";
+import { Preco } from "@/components/sections/Preco";
+import { Problema } from "@/components/sections/Problema";
+import { QuemAconselha } from "@/components/sections/QuemAconselha";
+import { Rodape } from "@/components/sections/Rodape";
+import { TresCaminhos } from "@/components/sections/TresCaminhos";
 
+// A ordem das linhas é a ordem da página.
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-4 px-6 py-16">
-      <h1 className="text-3xl font-semibold">{site.nome}</h1>
-      <p className="font-semibold">{copy.emConstrucao.selo}</p>
-      <p>{copy.emConstrucao.texto}</p>
-    </main>
+    <>
+      <Hero />
+      <main id="conteudo">
+        <BlocoLacuna />
+        <Problema />
+        <PorQuePessoa />
+        <ComoFunciona />
+        {/* O protótipo navegável entra aqui, na Fase 2. */}
+        <OQueE />
+        <Confidencialidade />
+        <QuemAconselha />
+        <Preco />
+        <BlocoMentoria />
+        <ParaEmpresas />
+        <TresCaminhos />
+        <Faq />
+      </main>
+      <Rodape />
+    </>
   );
 }
