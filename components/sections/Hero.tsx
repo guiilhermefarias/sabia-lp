@@ -1,6 +1,9 @@
+import fotoDecisao from "@/public/fotos/decisao.jpg";
 import { copy } from "@/content/copy";
+import { imagens } from "@/content/imagens";
 import { site } from "@/content/site";
 import { Botao } from "@/components/ui/Botao";
+import { Foto } from "@/components/ui/Foto";
 import { Simbolo } from "@/components/ui/Simbolo";
 
 const linkTexto =
@@ -8,10 +11,10 @@ const linkTexto =
 
 // Leve desalinhamento dos cartões de decisão, para parecerem bilhetes soltos.
 const inclinacoes = [
-  "md:-rotate-2",
-  "md:rotate-1 md:translate-x-6",
-  "md:-rotate-1",
-  "md:rotate-2 md:translate-x-4",
+  "lg:-rotate-2",
+  "lg:rotate-1 lg:translate-y-3",
+  "lg:-rotate-1",
+  "lg:rotate-2 lg:translate-y-2",
 ];
 
 export function Hero() {
@@ -24,12 +27,12 @@ export function Hero() {
           {site.nome}
         </p>
 
-        <div className="mt-12 grid items-center gap-12 md:mt-20 md:grid-cols-[1.25fr_0.75fr] md:gap-10">
+        <div className="mt-12 grid items-center gap-12 md:mt-20 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
           <div>
             <p className="border-linha text-tinta-suave inline-block border px-3 py-1.5 text-sm font-semibold">
               {hero.selo}
             </p>
-            <h1 className="font-titulo mt-6 text-[2.6rem] leading-[1.05] font-medium text-balance sm:text-6xl lg:text-7xl">
+            <h1 className="font-titulo mt-6 text-[2.6rem] leading-[1.05] font-medium text-balance sm:text-6xl xl:text-7xl">
               {hero.headline}
             </h1>
             <p className="text-tinta-suave mt-6 max-w-xl text-lg md:text-xl">
@@ -53,25 +56,33 @@ export function Hero() {
             </ul>
           </div>
 
-          <div>
-            <p className="text-tinta-suave mb-4 text-sm font-semibold">
-              {hero.decisoesRotulo}
-            </p>
-            <ul className="space-y-4">
-              {hero.decisoes.map((decisao, indice) => (
-                <li
-                  key={decisao}
-                  className={`font-titulo border-linha border p-5 text-xl leading-snug italic shadow-[4px_4px_0_var(--color-linha)] md:text-2xl ${
-                    indice === 1
-                      ? "bg-ferrugem border-ferrugem text-white"
-                      : "bg-white"
-                  } ${inclinacoes[indice % inclinacoes.length]}`}
-                >
-                  {decisao}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Foto
+            arquivo={fotoDecisao}
+            descricao={imagens.decisao.descricao}
+            proporcao="aspect-[4/3] md:aspect-[4/5]"
+            tamanhos="(min-width: 768px) 40vw, 100vw"
+            prioridade
+          />
+        </div>
+
+        <div className="mt-14 md:mt-20">
+          <p className="text-tinta-suave mb-5 text-sm font-semibold">
+            {hero.decisoesRotulo}
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {hero.decisoes.map((decisao, indice) => (
+              <li
+                key={decisao}
+                className={`font-titulo border-linha border p-5 text-xl leading-snug italic shadow-[4px_4px_0_var(--color-linha)] ${
+                  indice === 1
+                    ? "bg-ferrugem border-ferrugem text-white"
+                    : "bg-white"
+                } ${inclinacoes[indice % inclinacoes.length]}`}
+              >
+                {decisao}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </header>

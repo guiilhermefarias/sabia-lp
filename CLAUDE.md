@@ -32,7 +32,7 @@ A rota `/painel`, protegida por senha, exibe os seis indicadores.
 Não flexibilize por conveniência de design ou de conversão.
 
 1. Zero dado fabricado: nenhum depoimento, avaliação, logo de empresa, foto de conselheiro, contador de inscritos ou número de pesquisa fora de `content/pesquisa.ts`.
-2. Nenhuma foto de banco de imagens que sugira ser um conselheiro real. Imagem, só abstrata.
+2. Nenhuma foto de banco de imagens que sugira ser um conselheiro real. As fotos da página são do Unsplash, de cenas (pessoa decidindo, duas pessoas conversando), sempre com a legenda "Imagem ilustrativa" e nunca com nome, cargo ou formato de perfil. Descrições e origens ficam em `content/imagens.ts`.
 3. Nenhuma promessa de data de lançamento.
 4. Nenhuma cobrança, campo de pagamento ou dado de cartão.
 5. Nenhuma escassez falsa (contagem regressiva, "últimas vagas").
