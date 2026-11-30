@@ -177,7 +177,7 @@ npm run build      # build de produção
 
 ## Fases
 
-- [ ] Fase 0: repositório, proteção da `main`, Vercel conectada, CI, estrutura, este arquivo.
+- [x] Fase 0: repositório, Vercel conectada, CI, estrutura, este arquivo. Falta só ligar a proteção da `main` nas configurações do GitHub.
 - [ ] Fase 1: seções estáticas, big numbers com crédito, imagens registradas.
 - [ ] Fase 2: protótipo navegável de nove telas.
 - [ ] Fase 3: Supabase, três formulários, Server Actions, antibot, aviso de lead corporativo.
