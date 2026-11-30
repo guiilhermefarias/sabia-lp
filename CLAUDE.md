@@ -83,7 +83,7 @@ npm run build      # build de produção
 ## Fases
 
 - [x] Fase 0: projeto, lint, estrutura, este arquivo.
-- [ ] Fase 1: seções estáticas com a copy em `content/`.
+- [x] Fase 1: seções estáticas com a copy em `content/`.
 - [ ] Fase 2: Supabase, três formulários, Server Actions, antibot, aviso de lead corporativo.
 - [ ] Fase 3: eventos e `/painel`.
 - [ ] Fase 4: privacidade, exclusão de dados, auditorias, Open Graph, README final.
@@ -92,13 +92,16 @@ npm run build      # build de produção
 
 - Base amostral da pesquisa (respondentes de demanda e de oferta), em `content/pesquisa.ts`. Sem ela, nenhum percentual aparece em produção.
 - E-mail do encarregado de dados e e-mail que recebe os leads corporativos, em `content/site.ts`.
-- Direção visual: proposta A (off-white quente, acento ferrugem, Fraunces com Source Sans 3), aguardando confirmação do grupo.
+- O exemplo de justificativa em "Como funciona" é ilustrativo e está rotulado como tal. O grupo precisa revisar o texto.
+- Links do rodapé para `/privacidade` e `/excluir-dados` entram na Fase 4, junto com as páginas.
 - Definição de "perfil qualificado" em H4. Proposta: aceita o repasse e tem 10 anos ou mais de experiência. Aguardando confirmação.
 - Projeto no Supabase e variáveis de ambiente (ver `.env.example`).
 - Deploy na Vercel e repositório remoto.
 
 ## Decisões já tomadas
 
+- Direção visual A: off-white quente, tinta marrom, acento ferrugem (cor do peito do sabiá-laranjeira), Fraunces nos títulos e Source Sans 3 no texto. As cores ficam em `app/globals.css`.
+- Os percentuais da pesquisa ficam ocultos em produção enquanto a base amostral for `null`.
 - Domínio: subdomínio da Vercel.
 - Caminho corporativo: contato manual, sem link de agendamento.
 - Divulgação de projeto acadêmico: no rodapé e no aviso de privacidade, não no hero.
