@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SabIA: landing page de validação
 
-## Getting Started
+Página de pesquisa do SabIA, TCC do MBA em AI Leadership da FIAP. Ela não vende nada: mede o interesse de pessoas, de profissionais experientes e de empresas.
 
-First, run the development server:
+## Como rodar
+
+Você precisa do Node 20 ou mais novo.
+
+```bash
+npm install
+```
+
+```bash
+cp .env.example .env.local
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Como alterar o texto da página
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todo o texto fica na pasta `content/`. Não é preciso mexer em mais nada.
 
-## Learn More
+| Arquivo | O que tem |
+|---|---|
+| `content/copy.ts` | o texto de todas as seções |
+| `content/faq.ts` | perguntas frequentes |
+| `content/pesquisa.ts` | números da pesquisa, base amostral e data |
+| `content/site.ts` | nome, e-mails de contato e links |
 
-To learn more about Next.js, take a look at the following resources:
+Altere o texto entre aspas, salve e confira no navegador. Onde houver `null` com o comentário `PENDENTE`, falta um dado real: troque pelo valor confirmado, nunca por uma estimativa.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Como ler o painel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A rota `/painel` chega na Fase 3. Esta seção será escrita junto com ela.
 
-## Deploy on Vercel
+## Antes de enviar uma alteração
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+```
+
+As regras do projeto e as pendências estão em `CLAUDE.md`.

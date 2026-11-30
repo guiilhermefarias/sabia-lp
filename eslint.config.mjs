@@ -10,7 +10,12 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...compat.extends(
+    "next/core-web-vitals",
+    "next/typescript",
+    // Acessibilidade: WCAG 2.1 AA é o piso do projeto (ver CLAUDE.md).
+    "plugin:jsx-a11y/recommended",
+  ),
   {
     ignores: [
       "node_modules/**",
