@@ -27,8 +27,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Botao href="#caminho-demanda">{hero.ctaPrimario}</Botao>
-            {/* Na Fase 2 este link passa a apontar para o protótipo. */}
-            <Botao href="#como-funciona" variante="contorno">
+            <Botao href="#prototipo" variante="contorno">
               {hero.ctaSecundario}
             </Botao>
           </div>

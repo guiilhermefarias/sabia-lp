@@ -1,5 +1,6 @@
 // Perguntas frequentes.
 // RASCUNHO PARA REVISÃO DO GRUPO: o briefing lista as perguntas, não as respostas.
+// {precoMin} e {precoMax} são preenchidos com os valores de content/planos.ts.
 // O id é usado na medição (evento faq_open): não mude depois de publicar.
 
 export type ItemFaq = {
@@ -19,7 +20,14 @@ export const faq: ItemFaq[] = [
     id: "quanto-custa",
     pergunta: "Quanto vai custar?",
     resposta:
-      "Ainda não definimos. Estudamos uma faixa de R$ 249 a R$ 299 por sessão de 40 minutos, e nada é cobrado agora. O formulário pergunta quanto você pagaria para nos ajudar a decidir.",
+      "De {precoMin} a {precoMax} por sessão de 40 minutos. Nada é cobrado no cadastro, e o formulário pergunta quanto essa conversa valeria para você.",
+  },
+  {
+    // RASCUNHO: a regra da garantia ainda precisa ser fechada pelo grupo.
+    id: "e-se-nao-ajudar",
+    pergunta: "E se a conversa não ajudar?",
+    resposta:
+      "A garantia é de aderência, não de resultado. Nenhuma conversa de 40 minutos promete resolver uma decisão. O que garantimos é que o conselheiro viveu uma situação equivalente à que você descreveu. Se isso não aconteceu, você avisa, a curadoria compara a conversa com a justificativa da indicação e devolve o valor.",
   },
   {
     id: "quem-sao-conselheiros",

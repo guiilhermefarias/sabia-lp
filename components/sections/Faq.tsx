@@ -1,5 +1,7 @@
 import { copy } from "@/content/copy";
 import { faq } from "@/content/faq";
+import { valoresCopy } from "@/lib/dados";
+import { preencher } from "@/lib/formatar";
 import { Secao } from "@/components/ui/Secao";
 
 // <details> nativo: abre e fecha por teclado sem JavaScript.
@@ -22,7 +24,7 @@ export function Faq() {
                 +
               </span>
             </summary>
-            <p className="text-tinta-suave pb-6">{item.resposta}</p>
+            <p className="text-tinta-suave pb-6">{preencher(item.resposta, valoresCopy)}</p>
           </details>
         ))}
       </div>

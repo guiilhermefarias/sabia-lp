@@ -15,6 +15,9 @@ export const precos = {
   // Sessão com conselheiro de alta liderança: o grupo só definiu que é
   // "uma faixa mais alta". Por isso a página diz "Acima de" o teto da sessão.
   altaLideranca: null as number | null, // PENDENTE: confirmar com o grupo
+  // Repasse ao conselheiro, em percentual do valor da sessão (briefing).
+  repasseMinimo: 73,
+  repasseMaximo: 80,
   // Empresas: ainda não há produto nem preço corporativo.
   empresas: null as number | null, // PENDENTE: confirmar com o grupo
 } as const;
