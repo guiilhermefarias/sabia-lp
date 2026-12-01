@@ -24,6 +24,8 @@ export const valoresCopy: Record<string, string> = {
   e5Fracassaram: formatarInteiro(deskResearch.E5.numeros.fracassaram),
   precoMin: formatarReais(precos.sessaoMinimo),
   precoMax: formatarReais(precos.sessaoMaximo),
+  repasseMin: formatarInteiro(precos.repasseMinimo),
+  repasseMax: formatarInteiro(precos.repasseMaximo),
 };
 
 export function numeroPesquisa(id: DadoPesquisaId): string {

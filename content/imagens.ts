@@ -57,6 +57,24 @@ export const imagens = {
     autor: "@jacobbentzinger, no Unsplash",
     licenca: licencaUnsplash,
   },
+  // Retratos do protótipo. Sempre com o selo "Exemplo ilustrativo" por cima
+  // e com nome marcado como fictício. Nunca use fora do protótipo.
+  retratoConselheira: {
+    arquivo: "/img/retrato-conselheira.jpg",
+    descricao:
+      "Retrato de uma mulher loira de óculos e camisa branca, com expressão serena, em um ambiente de trabalho.",
+    origem: "https://unsplash.com/photos/1x3Ismyns-w",
+    autor: "@silverkblack, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  retratoConselheiro: {
+    arquivo: "/img/retrato-conselheiro.jpg",
+    descricao:
+      "Retrato de um homem de barba curta e camisa verde-azulada, apoiado no encosto de uma cadeira, em um escritório.",
+    origem: "https://unsplash.com/photos/DHZYMn5RJX4",
+    autor: "@al_marzan, no Unsplash",
+    licenca: licencaUnsplash,
+  },
   lideranca: {
     arquivo: "/img/lideranca.jpg",
     descricao:

@@ -11,6 +11,7 @@ import { PorQuePessoa } from "@/components/sections/PorQuePessoa";
 import { Preco } from "@/components/sections/Preco";
 import { Problema } from "@/components/sections/Problema";
 import { QuemAconselha } from "@/components/sections/QuemAconselha";
+import { SecaoPrototipo } from "@/components/sections/SecaoPrototipo";
 import { Rodape } from "@/components/sections/Rodape";
 import { TresCaminhos } from "@/components/sections/TresCaminhos";
 
@@ -25,7 +26,7 @@ export default function Home() {
         <Problema />
         <PorQuePessoa />
         <ComoFunciona />
-        {/* O protótipo navegável entra aqui, na Fase 2. */}
+        <SecaoPrototipo />
         <OQueE />
         <Confidencialidade />
         <QuemAconselha />
