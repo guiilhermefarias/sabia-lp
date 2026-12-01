@@ -2,6 +2,7 @@ import { copy } from "@/content/copy";
 import { deskResearch, type EvidenciaId } from "@/content/desk-research";
 import { bases, campoPesquisa, type BaseId } from "@/content/pesquisa";
 import { preencher } from "@/lib/formatar";
+import { Icone } from "@/components/ui/Icone";
 
 export type OrigemDado =
   | { tipo: "pesquisa"; base: BaseId }
@@ -31,10 +32,15 @@ export function FonteDado({ origem, sobreEscuro = false }: Props) {
   }
   return (
     <p
-      className={`text-[0.9rem] leading-snug ${
+      className={`flex items-start gap-2 text-[0.9rem] leading-snug font-medium ${
         sobreEscuro ? "text-fundo" : "text-tinta-suave"
       }`}
     >
+      <span
+        className={`mt-px shrink-0 ${sobreEscuro ? "text-ambar-claro" : "text-petroleo"}`}
+      >
+        <Icone nome={origem.tipo === "pesquisa" ? "grafico" : "estudo"} tamanho={18} />
+      </span>
       {texto}
     </p>
   );

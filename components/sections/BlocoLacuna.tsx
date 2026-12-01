@@ -32,11 +32,11 @@ export function BlocoLacuna() {
           </Cartao>
         </div>
 
-        <p className="mt-10 max-w-4xl text-3xl leading-tight font-extrabold tracking-tight text-balance md:mt-14 md:text-5xl">
+        <p className="mx-auto mt-10 max-w-4xl text-center text-3xl leading-tight font-extrabold tracking-tight text-balance md:mt-14 md:text-5xl">
           {blocoLacuna.ligacao}
         </p>
 
-        <div className="mt-6">
+        <div className="mt-6 flex justify-center">
           <FonteDado origem={{ tipo: "pesquisa", base: "demanda" }} />
         </div>
       </div>

@@ -6,7 +6,7 @@ import { Secao } from "@/components/ui/Secao";
 export function OQueE() {
   const { oQueE } = copy;
   return (
-    <Secao id="o-que-e" titulo={oQueE.titulo}>
+    <Secao id="o-que-e" titulo={oQueE.titulo} centralizado>
       <div className="grid gap-5 md:grid-cols-2">
         <Cartao variante="escuro">
           <h3 className="text-2xl font-extrabold tracking-tight">

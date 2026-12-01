@@ -13,6 +13,11 @@ export function formatarInteiro(valor: number): string {
   return valor.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
 }
 
+// Valor em reais, sem centavos: 249 -> "R$ 249"
+export function formatarReais(valor: number): string {
+  return "R$ " + valor.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+}
+
 // Troca trechos entre chaves pelo valor correspondente.
 // preencher("Base: {n}", { n: 24 }) -> "Base: 24"
 export function preencher(

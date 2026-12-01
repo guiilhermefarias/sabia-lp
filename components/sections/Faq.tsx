@@ -5,8 +5,8 @@ import { Secao } from "@/components/ui/Secao";
 // <details> nativo: abre e fecha por teclado sem JavaScript.
 export function Faq() {
   return (
-    <Secao id="faq" titulo={copy.faqTitulo} fundo="superficie">
-      <div className="max-w-3xl space-y-3">
+    <Secao id="faq" titulo={copy.faqTitulo} fundo="superficie" centralizado>
+      <div className="mx-auto max-w-3xl space-y-3">
         {faq.map((item) => (
           <details
             key={item.id}

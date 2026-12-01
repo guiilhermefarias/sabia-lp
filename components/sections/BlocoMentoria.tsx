@@ -13,25 +13,28 @@ export function BlocoMentoria() {
   const { blocoMentoria } = copy;
   const numeros = deskResearch.E4.numeros;
   return (
-    <Secao id="valor-da-mentoria" titulo={copy.blocoMentoriaTitulo}>
-      <Cartao className="md:p-12">
-        <GrupoNumeros
-          origem={{ tipo: "desk", id: "E4" }}
-          itens={blocoMentoria.itens.map((item) => ({
-            numero: formatarInteiro(numeros[item.numero]),
-            frase: item.frase,
-          }))}
-        />
-      </Cartao>
-
-      <div className="mt-8 max-w-3xl space-y-3">
-        <p>{preencher(blocoMentoria.reforco, valoresCopy)}</p>
-        <FonteDado origem={{ tipo: "desk", id: "E1" }} />
-        <FonteDado origem={{ tipo: "desk", id: "E5" }} />
-        <p className="bg-superficie text-tinta-suave rounded-2xl p-5 text-[0.95rem]">
-          <strong>{copy.fontes.ressalva}</strong> {ressalvaMentoria}
-        </p>
+    <Secao id="valor-da-mentoria" titulo={copy.blocoMentoriaTitulo} centralizado>
+      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+        <Cartao className="md:p-12">
+          <GrupoNumeros
+            origem={{ tipo: "desk", id: "E4" }}
+            itens={blocoMentoria.itens.map((item) => ({
+              numero: formatarInteiro(numeros[item.numero]),
+              frase: item.frase,
+            }))}
+          />
+        </Cartao>
+        <Cartao variante="suave" className="flex flex-col justify-between gap-6">
+          <p className="text-lg">{preencher(blocoMentoria.reforco, valoresCopy)}</p>
+          <div className="space-y-2">
+            <FonteDado origem={{ tipo: "desk", id: "E1" }} />
+            <FonteDado origem={{ tipo: "desk", id: "E5" }} />
+          </div>
+        </Cartao>
       </div>
+      <p className="text-tinta-suave mx-auto mt-6 max-w-3xl text-center text-[0.95rem]">
+        <strong>{copy.fontes.ressalva}</strong> {ressalvaMentoria}
+      </p>
     </Secao>
   );
 }

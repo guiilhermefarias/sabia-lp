@@ -13,6 +13,7 @@ export function Confidencialidade() {
       id="confidencialidade"
       titulo={confidencialidade.titulo}
       fundo="superficie"
+      centralizado
     >
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {confidencialidade.itens.map((item, indice) => (

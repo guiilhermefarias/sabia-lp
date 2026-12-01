@@ -12,7 +12,7 @@ const icones: NomeIcone[] = ["verificado", "estrela", "selo"];
 export function QuemAconselha() {
   const { quemAconselha, blocoOferta } = copy;
   return (
-    <Secao id="quem-aconselha" titulo={quemAconselha.titulo}>
+    <Secao id="quem-aconselha" titulo={quemAconselha.titulo} centralizado>
       <ul className="grid gap-5 md:grid-cols-3">
         {quemAconselha.cartoes.map((cartao, indice) => (
           <li key={cartao.titulo}>

@@ -65,14 +65,20 @@ export const copy = {
     dado: "iaInsatisfacao",
     frase:
       "de quem recorreu à IA nesses momentos disse que faltou alguém que tivesse vivido aquilo.",
-    abertura:
-      "{iaFaltouVivencia} disseram que a IA ajudou a organizar a informação mas faltou a vivência, e {iaNaoAjudou} disseram que não ajudou porque queriam falar com uma pessoa.",
+    // Legenda do gráfico de barra. A ordem é a ordem das fatias.
+    legenda: [
+      { dado: "iaFaltouVivencia", rotulo: "A IA organizou, mas faltou a vivência" },
+      { dado: "iaNaoAjudou", rotulo: "Não ajudou: queria falar com uma pessoa" },
+      { dado: "iaBastou", rotulo: "A IA bastou" },
+    ],
+    graficoDescricao: "Como avaliaram a ajuda da IA:",
   },
 
   // Bloco 3: declaração grande, não estatística. Evidência G1 do desk research.
   // A ressalva metodológica é obrigatória e vem de desk-research.ts.
   porQuePessoa: {
     titulo: "A IA resolve o factual. O resto não.",
+    seloEstudo: "Estudo revisado por pares",
     declaracao:
       "Sete experimentos pré-registrados mostraram que, quando uma comunicação emocional é percebida como escrita por IA, ela é considerada menos autêntica. O efeito praticamente desaparece quando o conteúdo é factual.",
     comparativo: [
@@ -102,6 +108,7 @@ export const copy = {
     anterior: "Passo anterior",
     proximo: "Próximo passo",
     rotuloPasso: "Passo",
+    contador: "{atual} de {total}",
     passos: [
       {
         titulo: "Você descreve a decisão, não o cargo que procura.",
@@ -205,11 +212,59 @@ export const copy = {
       "{interesseCompartilhar} declararam interesse, {interesseTalvez} responderam \"talvez\", e ninguém respondeu \"não\".",
   },
 
+  // Os valores vêm de content/planos.ts. {precoMin} e {precoMax} são
+  // preenchidos pelo código. Nada é cobrado no cadastro.
   preco: {
-    titulo: "Quanto deve custar?",
-    destaque: "Ainda não definimos.",
-    texto:
-      "A faixa em estudo é de R$ 249 a R$ 299 por sessão de 40 minutos, com uma faixa mais alta para conselheiros de alta liderança. Queremos ouvir você antes de decidir, e a pergunta está no formulário.",
+    titulo: "Quanto custa",
+    intro: "Você paga por sessão, só quando precisa.",
+    planos: [
+      {
+        id: "sessao",
+        nome: "Sessão",
+        preco: "{precoMin} a {precoMax}",
+        unidade: "por sessão de 40 minutos",
+        descricao: "Uma conversa com quem já viveu a sua decisão.",
+        itens: [
+          "Até duas indicações da curadoria, com justificativa",
+          "40 minutos por vídeo",
+          "Sem aderência, você não paga",
+        ],
+        cta: "Quero conversar com alguém",
+        destino: "#caminho-demanda",
+        etiqueta: "Para começar",
+      },
+      {
+        id: "alta-lideranca",
+        nome: "Alta liderança",
+        preco: "Acima de {precoMax}",
+        unidade: "por sessão de 40 minutos",
+        descricao: "Conselheiros que ocuparam posições de alta liderança.",
+        itens: [
+          "Mesma curadoria, caso a caso",
+          "40 minutos por vídeo",
+          "Sem aderência, você não paga",
+        ],
+        cta: "Quero conversar com alguém",
+        destino: "#caminho-demanda",
+        etiqueta: null,
+      },
+      {
+        id: "empresas",
+        nome: "Para empresas",
+        preco: "Sob consulta",
+        unidade: "para as lideranças da sua empresa",
+        descricao: "Conselheiros de fora, indicados caso a caso.",
+        itens: [
+          "Conversas individuais e sigilosas",
+          "Indicação com justificativa por escrito",
+          "Começa com uma conversa de 20 minutos",
+        ],
+        cta: "Pedir uma conversa",
+        destino: "#caminho-empresa",
+        etiqueta: null,
+      },
+    ],
+    nota: "Valores previstos para o lançamento. O cadastro não gera cobrança.",
   },
 
   // Bloco 4, antes da seção corporativa: o valor da mentoria. Evidência E4 (nível 5):

@@ -13,10 +13,12 @@ export function TresCaminhos() {
     { id: "caminho-mentor", ...caminhos.mentor },
   ];
   return (
-    <Secao id="caminhos" titulo={caminhos.titulo}>
-      <p className="text-tinta-suave -mt-2 mb-10 max-w-2xl text-xl md:-mt-6">
-        {caminhos.subtitulo}
-      </p>
+    <Secao
+      id="caminhos"
+      titulo={caminhos.titulo}
+      intro={caminhos.subtitulo}
+      centralizado
+    >
       <div className="grid gap-5 md:grid-cols-3">
         {comuns.map((caminho) => (
           <Cartao

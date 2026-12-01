@@ -3,6 +3,7 @@ import { deskResearch } from "@/content/desk-research";
 import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
 import { Cartao } from "@/components/ui/Cartao";
+import { Icone } from "@/components/ui/Icone";
 import { Secao } from "@/components/ui/Secao";
 
 // Bloco 3: a evidência científica. É declaração grande, não estatística.
@@ -12,7 +13,7 @@ export function PorQuePessoa() {
   const estudo = deskResearch.G1;
   const [factual, emocional] = porQuePessoa.comparativo;
   return (
-    <Secao id="por-que-pessoa" titulo={porQuePessoa.titulo}>
+    <Secao id="por-que-pessoa" titulo={porQuePessoa.titulo} centralizado>
       <div className="grid gap-5 md:grid-cols-2">
         <Cartao variante="suave">
           <p className="text-petroleo text-sm font-extrabold tracking-widest uppercase">
@@ -34,26 +35,41 @@ export function PorQuePessoa() {
         </Cartao>
       </div>
 
-      <Cartao className="mt-5 md:p-12">
-        <figure>
-          <blockquote className="max-w-4xl text-xl leading-snug font-bold md:text-3xl md:leading-[1.25]">
-            {porQuePessoa.declaracao}
-          </blockquote>
-          <figcaption className="text-petroleo mt-5 font-bold">
-            {estudo.fonte}
+      {/* O estudo em destaque: a fonte aparece antes da citação. */}
+      <Cartao className="mt-5 md:p-4">
+        <figure className="grid gap-6 lg:grid-cols-[0.8fr_1.6fr] lg:gap-4">
+          <figcaption className="sobre-escuro bg-petroleo text-fundo flex flex-col justify-between gap-8 rounded-2xl p-6 md:p-8">
+            <span className="bg-ambar-claro text-tinta inline-flex h-14 w-14 items-center justify-center rounded-2xl">
+              <Icone nome="estudo" tamanho={28} />
+            </span>
+            <span>
+              <span className="bg-white/15 text-ambar-claro inline-block rounded-full px-3 py-1 text-sm font-bold">
+                {porQuePessoa.seloEstudo}
+              </span>
+              <span className="mt-4 block text-2xl leading-snug font-extrabold tracking-tight">
+                {estudo.fonte}
+              </span>
+            </span>
           </figcaption>
+          <div className="md:p-6">
+            <blockquote className="text-xl leading-snug font-bold md:text-[1.7rem] md:leading-[1.3]">
+              {porQuePessoa.declaracao}
+            </blockquote>
+            <p className="text-tinta-suave border-linha mt-6 border-t pt-5 text-[0.95rem]">
+              <strong>{copy.fontes.ressalva}</strong> {estudo.ressalva}
+            </p>
+          </div>
         </figure>
-        <p className="text-tinta-suave border-linha mt-6 max-w-3xl border-t pt-5 text-[0.95rem]">
-          <strong>{copy.fontes.ressalva}</strong> {estudo.ressalva}
-        </p>
       </Cartao>
 
-      <p className="text-tinta-suave mt-8 max-w-3xl">
-        {preencher(porQuePessoa.contexto, valoresCopy)}
-      </p>
-      <p className="mt-6 max-w-3xl text-xl font-bold md:text-2xl">
-        {porQuePessoa.fecho}
-      </p>
+      <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <p className="text-2xl leading-snug font-extrabold tracking-tight md:text-3xl">
+          {porQuePessoa.fecho}
+        </p>
+        <p className="bg-superficie text-tinta-suave rounded-3xl p-6 md:p-8">
+          {preencher(porQuePessoa.contexto, valoresCopy)}
+        </p>
+      </div>
     </Secao>
   );
 }

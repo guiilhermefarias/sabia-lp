@@ -1,6 +1,11 @@
 import { deskResearch } from "@/content/desk-research";
 import { pesquisa, type DadoPesquisaId } from "@/content/pesquisa";
-import { formatarInteiro, formatarPercentual } from "@/lib/formatar";
+import { precos } from "@/content/planos";
+import {
+  formatarInteiro,
+  formatarPercentual,
+  formatarReais,
+} from "@/lib/formatar";
 
 // Valores que preenchem os trechos entre chaves da copy.
 // É por aqui que todo número chega ao texto: nenhum é escrito à mão.
@@ -17,6 +22,8 @@ export const valoresCopy: Record<string, string> = {
   g7Depois: formatarInteiro(deskResearch.G7.numeros.depois),
   e1Sobreviveram: formatarInteiro(deskResearch.E1.numeros.sobreviveram),
   e5Fracassaram: formatarInteiro(deskResearch.E5.numeros.fracassaram),
+  precoMin: formatarReais(precos.sessaoMinimo),
+  precoMax: formatarReais(precos.sessaoMaximo),
 };
 
 export function numeroPesquisa(id: DadoPesquisaId): string {
