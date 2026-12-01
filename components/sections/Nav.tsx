@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { copy } from "@/content/copy";
 import { site } from "@/content/site";
 import { Botao } from "@/components/ui/Botao";
@@ -15,31 +16,31 @@ export function Nav() {
         aria-label={nav.rotulo}
         className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4"
       >
-        <a
-          href="#topo"
+        <Link
+          href="/#topo"
           className="flex min-h-[44px] items-center gap-2 text-2xl font-extrabold sm:gap-2.5 sm:text-[1.7rem] tracking-tight"
         >
           <Simbolo tamanho={42} />
           {site.nome}
-        </a>
+        </Link>
         <ul className="hidden items-center gap-1 md:flex">
           <li>
-            <a href="#como-funciona" className={link}>
+            <Link href="/#como-funciona" className={link}>
               {nav.comoFunciona}
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#para-empresas" className={link}>
+            <Link href="/#para-empresas" className={link}>
               {nav.empresas}
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="#faq" className={link}>
+            <Link href="/#faq" className={link}>
               {nav.perguntas}
-            </a>
+            </Link>
           </li>
         </ul>
-        <Botao href="#caminho-demanda" compacto>
+        <Botao href="/participar/decisao?origem=nav" compacto>
           {nav.cta}
         </Botao>
       </nav>

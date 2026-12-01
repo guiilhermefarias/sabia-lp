@@ -238,7 +238,7 @@ export const copy = {
           "Sem aderência, você não paga",
         ],
         cta: "Quero conversar com alguém",
-        destino: "#caminho-demanda",
+        destino: "/participar/decisao?origem=preco",
         etiqueta: "Para começar",
       },
       {
@@ -253,7 +253,7 @@ export const copy = {
           "Sem aderência, você não paga",
         ],
         cta: "Quero conversar com alguém",
-        destino: "#caminho-demanda",
+        destino: "/participar/decisao?origem=preco",
         etiqueta: null,
       },
       {
@@ -268,7 +268,7 @@ export const copy = {
           "Começa com uma conversa de 20 minutos",
         ],
         cta: "Pedir uma conversa",
-        destino: "#caminho-empresa",
+        destino: "/participar/empresa?origem=preco",
         etiqueta: null,
       },
     ],
@@ -327,21 +327,22 @@ export const copy = {
     titulo: "A decisão é sua. Você só não precisa tomá-la sozinho.",
     subtitulo:
       "Escolha por onde começar. Nenhum cadastro gera cobrança ou compromisso.",
-    // Aviso temporário. Sai quando os formulários entrarem, na Fase 3.
-    formularioEmBreve: "O formulário entra no ar em breve.",
     demanda: {
       titulo: "Tenho uma decisão que não me deixa dormir",
+      cta: "Quero conversar com alguém",
       texto:
         "Conte a situação e diga quanto valeria conversar com quem já passou por ela.",
     },
     mentor: {
       titulo: "O que eu vivi pode poupar alguém",
+      cta: "Quero aconselhar",
       texto:
         "Sua experiência chega a quem está passando agora pelo que você já passou. Você diz em que condições.",
     },
     empresa: {
       rotulo: "Para empresas",
       titulo: "Quem lidera na minha empresa decide sozinho",
+      cta: "Pedir uma conversa",
       texto:
         "Leve às suas lideranças alguém de fora que já viveu a mesma situação. Começa com uma conversa de 20 minutos.",
     },
@@ -353,10 +354,10 @@ export const copy = {
     aviso: "Projeto em validação. Nada está à venda.",
     navegacao: "Navegação do rodapé",
     links: [
-      { texto: "Como funciona", destino: "#como-funciona" },
-      { texto: "Quanto custa", destino: "#preco" },
-      { texto: "Para empresas", destino: "#para-empresas" },
-      { texto: "Perguntas frequentes", destino: "#faq" },
+      { texto: "Como funciona", destino: "/#como-funciona" },
+      { texto: "Quanto custa", destino: "/#preco" },
+      { texto: "Para empresas", destino: "/#para-empresas" },
+      { texto: "Perguntas frequentes", destino: "/#faq" },
     ],
     privacidade:
       "Seus dados são usados apenas nesta pesquisa e para falar com você sobre o projeto. Não são vendidos nem compartilhados.",

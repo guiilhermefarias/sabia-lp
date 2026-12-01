@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -22,14 +23,16 @@ export function Botao({
   variante = "primario",
   compacto = false,
 }: Props) {
+  // Links internos usam o Link do Next (navegação sem recarregar a página).
+  const Elemento = href.startsWith("/") ? Link : "a";
   return (
-    <a
+    <Elemento
       href={href}
       className={`inline-flex min-h-[48px] items-center justify-center rounded-full text-center font-bold transition-colors ${
         compacto ? "px-4 py-2 text-base whitespace-nowrap sm:px-5" : "px-7 py-3 text-lg"
       } ${estilos[variante]}`}
     >
       {children}
-    </a>
+    </Elemento>
   );
 }
