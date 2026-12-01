@@ -321,26 +321,26 @@ export const copy = {
   },
 
   caminhos: {
-    titulo: "Três formas de participar",
+    titulo: "A decisão é sua. Você só não precisa tomá-la sozinho.",
     subtitulo:
-      "Escolha a que descreve você. Nenhum cadastro gera cobrança ou compromisso.",
+      "Escolha por onde começar. Nenhum cadastro gera cobrança ou compromisso.",
     // Aviso temporário. Sai quando os formulários entrarem, na Fase 3.
     formularioEmBreve: "O formulário entra no ar em breve.",
     demanda: {
-      titulo: "Tenho uma decisão difícil pela frente",
+      titulo: "Tenho uma decisão que não me deixa dormir",
       texto:
-        "Conte a situação e diga quanto uma conversa dessas valeria para você.",
+        "Conte a situação e diga quanto valeria conversar com quem já passou por ela.",
     },
     mentor: {
-      titulo: "Já vivi decisões assim",
+      titulo: "O que eu vivi pode poupar alguém",
       texto:
-        "Quero aconselhar quem está passando pelo que eu já passei, e saber em que condições.",
+        "Sua experiência chega a quem está passando agora pelo que você já passou. Você diz em que condições.",
     },
     empresa: {
       rotulo: "Para empresas",
-      titulo: "Quero levar para minha empresa",
+      titulo: "Quem lidera na minha empresa decide sozinho",
       texto:
-        "Conselheiros externos para as lideranças, indicados caso a caso. Peça uma conversa de 20 minutos com o grupo.",
+        "Leve às suas lideranças alguém de fora que já viveu a mesma situação. Começa com uma conversa de 20 minutos.",
     },
   },
 
