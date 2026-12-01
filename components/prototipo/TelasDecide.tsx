@@ -6,6 +6,7 @@ import { prototipo } from "@/content/prototipo";
 import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
 import { Icone } from "@/components/ui/Icone";
+import { identificarCategoria } from "@/components/prototipo/categoria";
 import {
   BotaoTela,
   Caixa,
@@ -63,7 +64,12 @@ function Descrever({ avancar }: { avancar: () => void }) {
   const d = t.descrever;
   const idTexto = useId();
   const idCategoria = useId();
+  const [texto, setTexto] = useState<string>(d.exemplo);
   const [urgencia, setUrgencia] = useState<string>(d.urgencias[0]);
+  // Enquanto a pessoa não troca à mão, a categoria acompanha o texto.
+  const [escolhaManual, setEscolhaManual] = useState<string | null>(null);
+  const [trocando, setTrocando] = useState(false);
+  const categoria = escolhaManual ?? identificarCategoria(texto);
   return (
     <div>
       <TituloTela ajuda={d.ajuda}>{d.titulo}</TituloTela>
@@ -72,22 +78,46 @@ function Descrever({ avancar }: { avancar: () => void }) {
       </label>
       <textarea
         id={idTexto}
-        defaultValue={d.exemplo}
+        value={texto}
+        onChange={(evento) => setTexto(evento.target.value)}
         rows={7}
         className="border-linha focus:border-petroleo w-full rounded-2xl border-2 bg-white p-3"
       />
-      <label htmlFor={idCategoria} className="mt-4 mb-1 block text-sm font-bold">
-        {d.rotuloCategoria}
-      </label>
-      <select
-        id={idCategoria}
-        defaultValue={d.categorias[0]}
-        className="border-linha min-h-[48px] w-full rounded-2xl border-2 bg-white px-3"
-      >
-        {d.categorias.map((categoria) => (
-          <option key={categoria}>{categoria}</option>
-        ))}
-      </select>
+
+      <div className="bg-petroleo-claro mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-2">
+        <p aria-live="polite" className="leading-snug">
+          <span className="text-petroleo block text-sm font-bold">
+            {d.rotuloCategoria}
+          </span>
+          <span className="font-extrabold">{categoria}</span>
+        </p>
+        <button
+          type="button"
+          aria-expanded={trocando}
+          onClick={() => setTrocando((aberto) => !aberto)}
+          className="text-petroleo min-h-[44px] px-2 font-bold underline underline-offset-4"
+        >
+          {d.trocarCategoria}
+        </button>
+      </div>
+      {trocando ? (
+        <>
+          <label htmlFor={idCategoria} className="sr-only">
+            {d.rotuloTrocar}
+          </label>
+          <select
+            id={idCategoria}
+            value={categoria}
+            onChange={(evento) => setEscolhaManual(evento.target.value)}
+            className="border-linha mt-2 min-h-[48px] w-full rounded-2xl border-2 bg-white px-3"
+          >
+            {d.categorias.map((opcao) => (
+              <option key={opcao.nome}>{opcao.nome}</option>
+            ))}
+          </select>
+        </>
+      ) : null}
+
       <p className="mt-4 mb-2 text-sm font-bold">{d.rotuloUrgencia}</p>
       <div className="flex flex-wrap gap-2">
         {d.urgencias.map((opcao) => (

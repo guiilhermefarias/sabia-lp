@@ -46,15 +46,39 @@ export const prototipo = {
       rotuloTexto: "Sua decisão",
       exemplo:
         "Recebi uma proposta para sair de uma multinacional onde estou há 11 anos e virar sócio minoritário de uma empresa de 30 pessoas. Ganho menos nos primeiros dois anos e assumo risco. Tenho duas semanas para responder.",
-      rotuloCategoria: "Categoria",
+      // A categoria é reconhecida pelo texto: conta quantas palavras-chave
+      // de cada uma aparecem. Em empate, vale a que vem primeiro na lista.
+      // Escreva as palavras em minúsculas e sem acento.
+      rotuloCategoria: "Categoria identificada",
+      trocarCategoria: "Trocar",
+      rotuloTrocar: "Escolha a categoria",
+      categoriaPadrao: "Outra",
       categorias: [
-        "Sociedade",
-        "Carreira",
-        "Negócio próprio",
-        "Transição de área",
-        "Gestão de pessoas",
-        "Vida pessoal com reflexo profissional",
-        "Outra",
+        {
+          nome: "Sociedade",
+          palavras: ["socio", " socia ", "sociedade", "minoritari", "cotas", "participacao societaria"],
+        },
+        {
+          nome: "Transição de área",
+          palavras: ["mudar de area", "transicao", "outra area", "nova area", "mudar de profissao", "recomecar"],
+        },
+        {
+          nome: "Negócio próprio",
+          palavras: ["abrir", "empreender", "meu negocio", "negocio proprio", "franquia", "minha empresa", "cnpj", "loja"],
+        },
+        {
+          nome: "Gestão de pessoas",
+          palavras: ["equipe", "meu time", "demitir", "liderar", "lideranca", "gestor", "subordinad", "conflito"],
+        },
+        {
+          nome: "Vida pessoal com reflexo profissional",
+          palavras: ["familia", "filho", "filha", "casamento", "divorcio", "marido", "esposa", "mudar de cidade", "mudar de pais", "saude"],
+        },
+        {
+          nome: "Carreira",
+          palavras: ["proposta", "emprego", "promocao", "demissao", "cargo", "salario", "carreira", "multinacional"],
+        },
+        { nome: "Outra", palavras: [] },
       ],
       rotuloUrgencia: "Quando você precisa decidir?",
       urgencias: ["Em até duas semanas", "Em até um mês", "Sem prazo definido"],
