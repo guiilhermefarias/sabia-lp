@@ -13,6 +13,14 @@ export const prototipo = {
     intro:
       "Uma demonstração clicável da conversa, do pedido ao depois. Nada do que você digitar aqui é enviado.",
   },
+  // Seção no alto da página que mostra os seis perfis de exemplo.
+  // O título não pode dizer "nossos conselheiros": eles são fictícios.
+  vitrine: {
+    titulo: "Quem você pode encontrar aqui.",
+    intro:
+      "Gente que já tomou a decisão que você está tomando. Estes são perfis de exemplo, para mostrar o tipo de trajetória que a curadoria procura.",
+    cta: "Ver uma indicação na prática",
+  },
   selo: "Demonstração. Perfis e conteúdos são exemplos ilustrativos.",
   seloRetrato: "Exemplo ilustrativo",
   nomeFicticio: "nome fictício",
