@@ -59,20 +59,52 @@ export const imagens = {
   },
   // Retratos do protótipo. Sempre com o selo "Exemplo ilustrativo" por cima
   // e com nome marcado como fictício. Nunca use fora do protótipo.
-  retratoConselheira: {
-    arquivo: "/img/retrato-conselheira.jpg",
+  retratoHelena: {
+    arquivo: "/img/retrato-helena.jpg",
     descricao:
       "Retrato de uma mulher loira de óculos e camisa branca, com expressão serena, em um ambiente de trabalho.",
     origem: "https://unsplash.com/photos/1x3Ismyns-w",
     autor: "@silverkblack, no Unsplash",
     licenca: licencaUnsplash,
   },
-  retratoConselheiro: {
-    arquivo: "/img/retrato-conselheiro.jpg",
+  retratoRoberto: {
+    arquivo: "/img/retrato-roberto.jpg",
     descricao:
       "Retrato de um homem de barba curta e camisa verde-azulada, apoiado no encosto de uma cadeira, em um escritório.",
     origem: "https://unsplash.com/photos/DHZYMn5RJX4",
     autor: "@al_marzan, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  retratoClaudia: {
+    arquivo: "/img/retrato-claudia.jpg",
+    descricao:
+      "Retrato de uma mulher de cabelo longo e escuro, com blusa coral e colar, em pé em um escritório amplo.",
+    origem: "https://unsplash.com/photos/QgYvORVDdd8",
+    autor: "@linkedinsalesnavigator, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  retratoMarcos: {
+    arquivo: "/img/retrato-marcos.jpg",
+    descricao:
+      "Retrato de um homem de óculos e barba, com blazer escuro, diante de uma parede de tijolos.",
+    origem: "https://unsplash.com/photos/JrMnc50l0eQ",
+    autor: "@silverkblack, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  retratoSonia: {
+    arquivo: "/img/retrato-sonia.jpg",
+    descricao:
+      "Retrato de uma mulher de cabelo cacheado curto e óculos vermelhos, com vestido vinho, diante de uma janela.",
+    origem: "https://unsplash.com/photos/GzFoNSMzkwg",
+    autor: "@canweallgo, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  retratoAntonio: {
+    arquivo: "/img/retrato-antonio.jpg",
+    descricao:
+      "Retrato de um homem de cabelo grisalho, com camisa bege e cardigã escuro, de braços cruzados em um escritório.",
+    origem: "https://unsplash.com/photos/K-ZKP-YLbIM",
+    autor: "@silverkblack, no Unsplash",
     licenca: licencaUnsplash,
   },
   lideranca: {

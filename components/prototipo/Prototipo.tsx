@@ -191,11 +191,9 @@ export function Prototipo() {
           </div>
         </div>
 
-        {/* A chave troca a tela inteira, para cada uma começar do zero. */}
         <div ref={tela} className="flex-1 overflow-y-auto p-5">
           {perspectiva === "decide" ? (
             <TelasDecide
-              key={`decide-${passo === 0 ? "inicio" : "andamento"}`}
               passo={passo}
               avancar={avancar}
               reiniciar={reiniciar}

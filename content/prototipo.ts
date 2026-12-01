@@ -56,29 +56,37 @@ export const prototipo = {
       categorias: [
         {
           nome: "Sociedade",
+          cenario: "sociedade",
           palavras: ["socio", " socia ", "sociedade", "minoritari", "cotas", "participacao societaria"],
         },
         {
           nome: "Transição de área",
+          cenario: "transicao",
           palavras: ["mudar de area", "transicao", "outra area", "nova area", "mudar de profissao", "recomecar"],
         },
         {
           nome: "Negócio próprio",
+          cenario: "negocio",
           palavras: ["abrir", "empreender", "meu negocio", "negocio proprio", "franquia", "minha empresa", "cnpj", "loja"],
         },
         {
           nome: "Gestão de pessoas",
+          cenario: "gestao",
           palavras: ["equipe", "meu time", "demitir", "liderar", "lideranca", "gestor", "subordinad", "conflito"],
         },
         {
           nome: "Vida pessoal com reflexo profissional",
+          cenario: "pessoal",
           palavras: ["familia", "filho", "filha", "casamento", "divorcio", "marido", "esposa", "mudar de cidade", "mudar de pais", "saude"],
         },
         {
           nome: "Carreira",
+          cenario: "carreira",
           palavras: ["proposta", "emprego", "promocao", "demissao", "cargo", "salario", "carreira", "multinacional"],
         },
-        { nome: "Outra", palavras: [] },
+        // Tema não reconhecido: a demonstração mostra o cenário de sociedade
+        // e avisa a pessoa (ver indicacoes.avisoExemplo).
+        { nome: "Outra", cenario: "sociedade", palavras: [] },
       ],
       rotuloUrgencia: "Quando você precisa decidir?",
       urgencias: ["Em até duas semanas", "Em até um mês", "Sem prazo definido"],
@@ -87,9 +95,9 @@ export const prototipo = {
     curadoria: {
       titulo: "Uma pessoa está lendo o seu caso.",
       ajuda: "Não é um algoritmo de busca. É alguém da curadoria.",
-      etapas: [
-        "Lendo sua descrição",
-        "Procurando quem viveu a transição de executivo para sócio minoritário",
+      // A segunda etapa vem do cenário (campo "procurando").
+      etapaLendo: "Lendo sua descrição",
+      etapasFinais: [
         "Verificando disponibilidade nos próximos dias",
         "Preparando a justificativa de cada indicação",
       ],
@@ -102,29 +110,11 @@ export const prototipo = {
       ajuda: "A curadoria explica, por escrito, por que cada uma.",
       porQue: "Por que indicamos",
       escolher: "Conversar com {nome}",
-      conselheiros: [
-        {
-          id: "conselheira",
-          retrato: "retratoConselheira",
-          nome: "Helena M.",
-          trajetoria:
-            "Duas décadas em multinacional de bens de consumo. Saiu como diretora para ser sócia minoritária de uma empresa de 40 pessoas.",
-          porQue:
-            "Você escreveu que ganharia menos nos dois primeiros anos e assumiria risco. Helena fez essa mesma conta e pode contar o que pesou de verdade depois que o salário caiu. Ela também negociou o acordo de sócios com prazo curto, como o seu.",
-        },
-        {
-          id: "conselheiro",
-          retrato: "retratoConselheiro",
-          nome: "Roberto A.",
-          trajetoria:
-            "Executivo financeiro por quinze anos. Entrou como sócio minoritário em uma empresa familiar e saiu três anos depois.",
-          porQue:
-            "Indicamos de propósito alguém para quem não deu certo. Roberto aceitou uma proposta parecida com a sua e hoje sabe o que deveria ter perguntado antes de assinar. Com duas semanas para responder, as perguntas dele podem valer mais que um conselho.",
-        },
-      ],
+      avisoExemplo:
+        "Não reconhecemos o tema da sua decisão. Para a demonstração, mostramos um exemplo de sociedade.",
     },
     agendar: {
-      titulo: "Escolha um horário com {nome}.",
+      titulo: "Escolha um horário com {nome}",
       ajuda: "Sessão de 40 minutos, por vídeo.",
       dias: [
         { dia: "Terça", horarios: ["9h00", "14h30", "19h00"] },
@@ -144,11 +134,6 @@ export const prototipo = {
       voce: "Você",
       confidencial: "Conversa confidencial. Esta sessão não é gravada.",
       roteiroTitulo: "Para abrir a conversa",
-      roteiro: [
-        "O que você faria diferente se voltasse ao dia da decisão?",
-        "O que pesou mais depois: o dinheiro, o risco ou a relação com os sócios?",
-        "O que eu deveria perguntar antes de responder?",
-      ],
       rotuloNotas: "Suas anotações (só você vê)",
       notasExemplo: "",
       avancar: "Encerrar a sessão",
@@ -162,16 +147,219 @@ export const prototipo = {
         { id: "nao", texto: "Não", retorno: "Sem aderência, você não paga por esta sessão." },
       ],
       resumoTitulo: "Resumo da sua conversa",
-      resumo: [
-        "Pedir o acordo de sócios por escrito antes de responder.",
-        "Simular dois anos com a renda menor, mês a mês.",
-        "Perguntar como um sócio minoritário sai, e por quanto.",
-      ],
       salvar: "Salvar resumo",
       salvo: "Resumo salvo",
       novaSessao: "Marcar outra conversa",
       ctaTitulo: "Tem uma decisão assim pela frente?",
       cta: "Quero conversar com alguém",
+    },
+  },
+
+  // -------------------------------------------------------------------
+  // A base de conselheiros da demonstração. Todos são fictícios.
+  // Cada um aparece em dois cenários, com a mesma trajetória.
+  // -------------------------------------------------------------------
+  conselheiros: {
+    helena: {
+      retrato: "retratoHelena",
+      nome: "Helena M.",
+      trajetoria:
+        "Duas décadas em multinacional de bens de consumo. Saiu como diretora para ser sócia minoritária de uma empresa de 40 pessoas.",
+    },
+    roberto: {
+      retrato: "retratoRoberto",
+      nome: "Roberto A.",
+      trajetoria:
+        "Executivo financeiro por quinze anos. Entrou como sócio minoritário em uma empresa familiar e saiu três anos depois.",
+    },
+    claudia: {
+      retrato: "retratoClaudia",
+      nome: "Cláudia R.",
+      trajetoria:
+        "Engenheira por catorze anos. Mudou para a área de pessoas aos 41 e chegou a diretora.",
+    },
+    marcos: {
+      retrato: "retratoMarcos",
+      nome: "Marcos T.",
+      trajetoria:
+        "Doze anos como gerente comercial. Saiu para abrir uma rede de três lojas e fechou uma delas.",
+    },
+    sonia: {
+      retrato: "retratoSonia",
+      nome: "Sônia P.",
+      trajetoria:
+        "Executiva de operações. Recusou uma expatriação e, anos depois, mudou de cidade com os filhos para assumir uma diretoria.",
+    },
+    antonio: {
+      retrato: "retratoAntonio",
+      nome: "Antônio L.",
+      trajetoria:
+        "Vinte e cinco anos na indústria, de supervisor a diretor de operações. Conduziu o fechamento de uma fábrica e depois mudou de área.",
+    },
+  },
+
+  // -------------------------------------------------------------------
+  // Um cenário por categoria. O protótipo mostra o cenário da categoria
+  // identificada na primeira tela. Para cada um:
+  // - procurando: a segunda etapa da curadoria;
+  // - indicacoes: dois conselheiros e o "Por que indicamos" de cada um;
+  // - roteiro: três perguntas para abrir a sessão;
+  // - resumo: três pontos do resumo final.
+  // -------------------------------------------------------------------
+  cenarios: {
+    sociedade: {
+      procurando:
+        "Procurando quem viveu a transição de executivo para sócio minoritário",
+      indicacoes: [
+        {
+          conselheiro: "helena",
+          porQue:
+            "Você escreveu que ganharia menos nos dois primeiros anos e assumiria risco. Helena fez essa mesma conta e pode contar o que pesou de verdade depois que o salário caiu. Ela também negociou o acordo de sócios com prazo curto, como o seu.",
+        },
+        {
+          conselheiro: "roberto",
+          porQue:
+            "Indicamos de propósito alguém para quem não deu certo. Roberto aceitou uma proposta parecida com a sua e hoje sabe o que deveria ter perguntado antes de assinar. Com pouco tempo para responder, as perguntas dele podem valer mais que um conselho.",
+        },
+      ],
+      roteiro: [
+        "O que você faria diferente se voltasse ao dia da decisão?",
+        "O que pesou mais depois: o dinheiro, o risco ou a relação com os sócios?",
+        "O que eu deveria perguntar antes de responder?",
+      ],
+      resumo: [
+        "Pedir o acordo de sócios por escrito antes de responder.",
+        "Simular dois anos com a renda menor, mês a mês.",
+        "Perguntar como um sócio minoritário sai, e por quanto.",
+      ],
+    },
+    carreira: {
+      procurando:
+        "Procurando quem já aceitou, e quem já recusou, uma proposta de carreira",
+      indicacoes: [
+        {
+          conselheiro: "marcos",
+          porQue:
+            "Marcos passou doze anos na mesma empresa antes de sair. Ele pode contar o que pesou na hora de trocar o certo pelo incerto, e o que só ficou claro um ano depois.",
+        },
+        {
+          conselheiro: "sonia",
+          porQue:
+            "Sônia já disse não a uma proposta que parecia irrecusável, e depois disse sim a outra. Indicamos porque ela conhece os dois lados dessa escolha.",
+        },
+      ],
+      roteiro: [
+        "O que você sabe hoje que não sabia no dia em que respondeu?",
+        "O que pesou mais depois: o dinheiro, o cargo ou as pessoas?",
+        "Que pergunta eu deveria fazer antes de responder?",
+      ],
+      resumo: [
+        "Listar o que eu perco se ficar, não só o que ganho se for.",
+        "Conversar com alguém que já saiu dessa empresa.",
+        "Pedir a proposta por escrito, com prazo para responder.",
+      ],
+    },
+    negocio: {
+      procurando: "Procurando quem já largou o emprego para abrir um negócio",
+      indicacoes: [
+        {
+          conselheiro: "marcos",
+          porQue:
+            "Marcos abriu três lojas depois de anos como gerente, e fechou uma. Ele pode contar quanto tempo o dinheiro durou de verdade e o que faria diferente no primeiro ano.",
+        },
+        {
+          conselheiro: "roberto",
+          porQue:
+            "Roberto viu um negócio por dentro, como sócio, e saiu. Indicamos porque ele sabe quais números olhar antes de colocar dinheiro e nome em uma empresa.",
+        },
+      ],
+      roteiro: [
+        "Quanto tempo levou até o negócio pagar as suas contas?",
+        "O que você subestimou no primeiro ano?",
+        "Qual foi o sinal de que era hora de insistir, ou de parar?",
+      ],
+      resumo: [
+        "Calcular quantos meses consigo viver sem retirada.",
+        "Testar a ideia em tamanho pequeno antes de pedir demissão.",
+        "Definir de antemão o ponto em que eu paro.",
+      ],
+    },
+    transicao: {
+      procurando: "Procurando quem mudou de área com a carreira já avançada",
+      indicacoes: [
+        {
+          conselheiro: "claudia",
+          porQue:
+            "Cláudia trocou a engenharia pela área de pessoas aos 41. Ela pode contar como foi voltar a ser iniciante e quanto tempo levou para ser levada a sério.",
+        },
+        {
+          conselheiro: "antonio",
+          porQue:
+            "Antônio saiu da indústria depois de 25 anos. Indicamos porque ele fez a mudança mais tarde que a maioria e sabe o que da experiência antiga continua valendo.",
+        },
+      ],
+      roteiro: [
+        "Como foi voltar a ser iniciante?",
+        "O que da carreira anterior você aproveitou, e o que precisou largar?",
+        "Quanto tempo levou até a renda voltar ao que era?",
+      ],
+      resumo: [
+        "Conversar com três pessoas que já trabalham na área nova.",
+        "Fazer um projeto pequeno na área antes de sair.",
+        "Planejar um ano com renda menor.",
+      ],
+    },
+    gestao: {
+      procurando:
+        "Procurando quem já conduziu uma decisão difícil sobre pessoas",
+      indicacoes: [
+        {
+          conselheiro: "claudia",
+          porQue:
+            "Cláudia chegou a diretora de pessoas e já esteve dos dois lados de uma conversa difícil. Ela pode dizer o que funciona, e o que só piora, quando a decisão envolve alguém próximo.",
+        },
+        {
+          conselheiro: "antonio",
+          porQue:
+            "Antônio conduziu o fechamento de uma fábrica. Indicamos porque ele sabe o que se carrega depois de uma decisão dessas, e como tomá-la com respeito.",
+        },
+      ],
+      roteiro: [
+        "Como você conduziu a conversa mais difícil que já teve com alguém da equipe?",
+        "O que você faria diferente hoje?",
+        "Como ficou a equipe depois?",
+      ],
+      resumo: [
+        "Separar o que é desempenho do que é relação pessoal.",
+        "Preparar a conversa por escrito antes de marcar.",
+        "Pensar no que dizer à equipe no dia seguinte.",
+      ],
+    },
+    pessoal: {
+      procurando:
+        "Procurando quem já tomou uma decisão de trabalho que mexia com a família",
+      indicacoes: [
+        {
+          conselheiro: "sonia",
+          porQue:
+            "Sônia recusou uma mudança de país por causa da família e, anos depois, mudou de cidade com os filhos. Ela pode contar como cada escolha pesou em casa.",
+        },
+        {
+          conselheiro: "helena",
+          porQue:
+            "Helena trocou um salário alto por uma sociedade com renda menor, com a família contando com ela. Indicamos porque ela sabe como ter essa conversa em casa antes de decidir.",
+        },
+      ],
+      roteiro: [
+        "Como você levou essa conversa para dentro de casa?",
+        "O que a sua família sentiu que você não esperava?",
+        "Do que você se arrepende, e do que não?",
+      ],
+      resumo: [
+        "Conversar em casa antes de responder, não depois.",
+        "Listar o que muda na rotina de cada pessoa.",
+        "Combinar um prazo para reavaliar a decisão.",
+      ],
     },
   },
 

@@ -6,7 +6,11 @@ import { prototipo } from "@/content/prototipo";
 import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
 import { Icone } from "@/components/ui/Icone";
-import { identificarCategoria } from "@/components/prototipo/categoria";
+import {
+  cenarioDaCategoria,
+  identificarCategoria,
+  temaReconhecido,
+} from "@/components/prototipo/categoria";
 import {
   BotaoTela,
   Caixa,
@@ -27,18 +31,38 @@ type Props = {
 // As seis telas de quem decide. O que a pessoa escolhe em uma tela
 // (conselheiro, horário) aparece nas seguintes.
 export function TelasDecide({ passo, avancar, reiniciar, aoClicarCta }: Props) {
+  // O que a pessoa escreveu e escolheu fica aqui, para valer em todas as telas.
+  const [texto, setTexto] = useState<string>(t.descrever.exemplo);
+  // Enquanto a pessoa não troca à mão, a categoria acompanha o texto.
+  const [escolhaManual, setEscolhaManual] = useState<string | null>(null);
   const [escolhido, setEscolhido] = useState(0);
-  const conselheiro = t.indicacoes.conselheiros[escolhido];
-  const retrato = imagens[conselheiro.retrato];
+
+  const categoria = escolhaManual ?? identificarCategoria(texto);
+  const cenario = prototipo.cenarios[cenarioDaCategoria(categoria)];
+  const conselheiro =
+    prototipo.conselheiros[cenario.indicacoes[escolhido].conselheiro];
 
   switch (passo) {
     case 0:
-      return <Descrever avancar={avancar} />;
+      return (
+        <Descrever
+          texto={texto}
+          aoEscrever={setTexto}
+          categoria={categoria}
+          aoTrocarCategoria={setEscolhaManual}
+          avancar={() => {
+            setEscolhido(0);
+            avancar();
+          }}
+        />
+      );
     case 1:
-      return <Curadoria avancar={avancar} />;
+      return <Curadoria procurando={cenario.procurando} avancar={avancar} />;
     case 2:
       return (
         <Indicacoes
+          indicacoes={cenario.indicacoes}
+          mostrarAviso={!temaReconhecido(categoria)}
           aoEscolher={(indice) => {
             setEscolhido(indice);
             avancar();
@@ -51,25 +75,40 @@ export function TelasDecide({ passo, avancar, reiniciar, aoClicarCta }: Props) {
       return (
         <Sessao
           nome={conselheiro.nome}
-          retrato={retrato}
+          retrato={imagens[conselheiro.retrato]}
+          roteiro={cenario.roteiro}
           avancar={avancar}
         />
       );
     default:
-      return <Depois reiniciar={reiniciar} aoClicarCta={aoClicarCta} />;
+      return (
+        <Depois
+          resumo={cenario.resumo}
+          reiniciar={reiniciar}
+          aoClicarCta={aoClicarCta}
+        />
+      );
   }
 }
 
-function Descrever({ avancar }: { avancar: () => void }) {
+function Descrever({
+  texto,
+  aoEscrever,
+  categoria,
+  aoTrocarCategoria,
+  avancar,
+}: {
+  texto: string;
+  aoEscrever: (texto: string) => void;
+  categoria: string;
+  aoTrocarCategoria: (categoria: string) => void;
+  avancar: () => void;
+}) {
   const d = t.descrever;
   const idTexto = useId();
   const idCategoria = useId();
-  const [texto, setTexto] = useState<string>(d.exemplo);
   const [urgencia, setUrgencia] = useState<string>(d.urgencias[0]);
-  // Enquanto a pessoa não troca à mão, a categoria acompanha o texto.
-  const [escolhaManual, setEscolhaManual] = useState<string | null>(null);
   const [trocando, setTrocando] = useState(false);
-  const categoria = escolhaManual ?? identificarCategoria(texto);
   return (
     <div>
       <TituloTela ajuda={d.ajuda}>{d.titulo}</TituloTela>
@@ -79,7 +118,7 @@ function Descrever({ avancar }: { avancar: () => void }) {
       <textarea
         id={idTexto}
         value={texto}
-        onChange={(evento) => setTexto(evento.target.value)}
+        onChange={(evento) => aoEscrever(evento.target.value)}
         rows={7}
         className="border-linha focus:border-petroleo w-full rounded-2xl border-2 bg-white p-3"
       />
@@ -108,7 +147,7 @@ function Descrever({ avancar }: { avancar: () => void }) {
           <select
             id={idCategoria}
             value={categoria}
-            onChange={(evento) => setEscolhaManual(evento.target.value)}
+            onChange={(evento) => aoTrocarCategoria(evento.target.value)}
             className="border-linha mt-2 min-h-[48px] w-full rounded-2xl border-2 bg-white px-3"
           >
             {d.categorias.map((opcao) => (
@@ -139,9 +178,16 @@ function Descrever({ avancar }: { avancar: () => void }) {
 
 // As etapas aparecem uma a uma, em cerca de 3,5 segundos. Quem prefere
 // menos movimento vê todas de uma vez e avança quando quiser.
-function Curadoria({ avancar }: { avancar: () => void }) {
+function Curadoria({
+  procurando,
+  avancar,
+}: {
+  procurando: string;
+  avancar: () => void;
+}) {
   const c = t.curadoria;
-  const total = c.etapas.length;
+  const etapas = [c.etapaLendo, procurando, ...c.etapasFinais];
+  const total = etapas.length;
   const [feitas, setFeitas] = useState(0);
 
   useEffect(() => {
@@ -163,7 +209,7 @@ function Curadoria({ avancar }: { avancar: () => void }) {
     <div>
       <TituloTela ajuda={c.ajuda}>{c.titulo}</TituloTela>
       <ol className="space-y-3">
-        {c.etapas.map((etapa, indice) => {
+        {etapas.map((etapa, indice) => {
           const feita = indice < feitas;
           const atual = indice === feitas;
           return (
@@ -197,44 +243,65 @@ function Curadoria({ avancar }: { avancar: () => void }) {
   );
 }
 
-function Indicacoes({ aoEscolher }: { aoEscolher: (indice: number) => void }) {
+type Indicacao = {
+  conselheiro: keyof typeof prototipo.conselheiros;
+  porQue: string;
+};
+
+function Indicacoes({
+  indicacoes,
+  mostrarAviso,
+  aoEscolher,
+}: {
+  indicacoes: readonly Indicacao[];
+  mostrarAviso: boolean;
+  aoEscolher: (indice: number) => void;
+}) {
   const i = t.indicacoes;
   return (
     <div>
       <TituloTela ajuda={i.ajuda}>{i.titulo}</TituloTela>
+      {mostrarAviso ? (
+        <p className="bg-superficie mb-4 rounded-2xl p-3 text-sm font-semibold">
+          {i.avisoExemplo}
+        </p>
+      ) : null}
       <div className="space-y-5">
-        {i.conselheiros.map((conselheiro, indice) => (
-          <article
-            key={conselheiro.id}
-            className="border-linha rounded-3xl border-2 bg-white p-4"
-          >
-            <div className="flex items-center gap-4">
-              <Retrato
-                imagem={imagens[conselheiro.retrato]}
-                className="w-28 shrink-0"
-              />
-              <div>
-                <h4 className="text-xl leading-tight font-extrabold">
-                  {conselheiro.nome}
-                </h4>
-                <p className="text-tinta-suave text-sm font-semibold">
-                  ({prototipo.nomeFicticio})
-                </p>
+        {indicacoes.map((indicacao, indice) => {
+          const conselheiro = prototipo.conselheiros[indicacao.conselheiro];
+          return (
+            <article
+              key={indicacao.conselheiro}
+              className="border-linha rounded-3xl border-2 bg-white p-4"
+            >
+              <div className="flex items-center gap-4">
+                <Retrato
+                  imagem={imagens[conselheiro.retrato]}
+                  className="w-28 shrink-0"
+                />
+                <div>
+                  <h4 className="text-xl leading-tight font-extrabold">
+                    {conselheiro.nome}
+                  </h4>
+                  <p className="text-tinta-suave text-sm font-semibold">
+                    ({prototipo.nomeFicticio})
+                  </p>
+                </div>
               </div>
-            </div>
-            <p className="mt-3 leading-snug">{conselheiro.trajetoria}</p>
-            <div className="mt-4">
-              <Caixa titulo={i.porQue} destaque>
-                <p className="leading-snug">{conselheiro.porQue}</p>
-              </Caixa>
-            </div>
-            <div className="mt-4">
-              <BotaoTela onClick={() => aoEscolher(indice)}>
-                {preencher(i.escolher, { nome: conselheiro.nome })}
-              </BotaoTela>
-            </div>
-          </article>
-        ))}
+              <p className="mt-3 leading-snug">{conselheiro.trajetoria}</p>
+              <div className="mt-4">
+                <Caixa titulo={i.porQue} destaque>
+                  <p className="leading-snug">{indicacao.porQue}</p>
+                </Caixa>
+              </div>
+              <div className="mt-4">
+                <BotaoTela onClick={() => aoEscolher(indice)}>
+                  {preencher(i.escolher, { nome: conselheiro.nome })}
+                </BotaoTela>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -287,10 +354,12 @@ function Agendar({ nome, avancar }: { nome: string; avancar: () => void }) {
 function Sessao({
   nome,
   retrato,
+  roteiro,
   avancar,
 }: {
   nome: string;
   retrato: (typeof imagens)[keyof typeof imagens];
+  roteiro: readonly string[];
   avancar: () => void;
 }) {
   const s = t.sessao;
@@ -316,7 +385,7 @@ function Sessao({
       <div className="mt-4">
         <Caixa titulo={s.roteiroTitulo}>
           <ol className="list-decimal space-y-1.5 pl-5 leading-snug">
-            {s.roteiro.map((pergunta) => (
+            {roteiro.map((pergunta) => (
               <li key={pergunta}>{pergunta}</li>
             ))}
           </ol>
@@ -338,9 +407,11 @@ function Sessao({
 }
 
 function Depois({
+  resumo,
   reiniciar,
   aoClicarCta,
 }: {
+  resumo: readonly string[];
   reiniciar: () => void;
   aoClicarCta: () => void;
 }) {
@@ -368,7 +439,7 @@ function Depois({
       <div className="mt-3">
         <Caixa titulo={d.resumoTitulo}>
           <ul className="list-disc space-y-1.5 pl-5 leading-snug">
-            {d.resumo.map((linha) => (
+            {resumo.map((linha) => (
               <li key={linha}>{linha}</li>
             ))}
           </ul>
