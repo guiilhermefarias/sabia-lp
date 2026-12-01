@@ -1,6 +1,7 @@
 import { copy } from "@/content/copy";
 import { Cartao } from "@/components/ui/Cartao";
 import { Icone } from "@/components/ui/Icone";
+import { Simbolo } from "@/components/ui/Simbolo";
 import { Secao } from "@/components/ui/Secao";
 
 export function OQueE() {
@@ -9,7 +10,8 @@ export function OQueE() {
     <Secao id="o-que-e" titulo={oQueE.titulo} centralizado>
       <div className="grid gap-5 md:grid-cols-2">
         <Cartao variante="escuro">
-          <h3 className="text-2xl font-extrabold tracking-tight">
+          <h3 className="flex items-center gap-3 text-2xl font-extrabold tracking-tight">
+            <Simbolo tamanho={36} variante="claro" />
             {oQueE.colunaE}
           </h3>
           <ul className="mt-5 space-y-4">

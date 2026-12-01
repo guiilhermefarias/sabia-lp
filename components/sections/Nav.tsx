@@ -13,13 +13,13 @@ export function Nav() {
     <div className="bg-fundo border-linha sticky top-0 z-40 border-b px-5 sm:px-8">
       <nav
         aria-label={nav.rotulo}
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4"
+        className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4"
       >
         <a
           href="#topo"
-          className="flex min-h-[44px] items-center gap-2 text-xl font-extrabold tracking-tight"
+          className="flex min-h-[44px] items-center gap-2 text-2xl font-extrabold sm:gap-2.5 sm:text-[1.7rem] tracking-tight"
         >
-          <Simbolo tamanho={28} />
+          <Simbolo tamanho={42} />
           {site.nome}
         </a>
         <ul className="hidden items-center gap-1 md:flex">

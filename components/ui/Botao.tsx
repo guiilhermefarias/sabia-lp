@@ -26,7 +26,7 @@ export function Botao({
     <a
       href={href}
       className={`inline-flex min-h-[48px] items-center justify-center rounded-full text-center font-bold transition-colors ${
-        compacto ? "px-5 py-2 text-base" : "px-7 py-3 text-lg"
+        compacto ? "px-4 py-2 text-base whitespace-nowrap sm:px-5" : "px-7 py-3 text-lg"
       } ${estilos[variante]}`}
     >
       {children}

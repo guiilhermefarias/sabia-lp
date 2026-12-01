@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Simbolo } from "@/components/ui/Simbolo";
 
 type Props = {
   id: string;
@@ -11,6 +12,8 @@ type Props = {
   children?: ReactNode;
   fundo?: "fundo" | "superficie" | "petroleo";
   centralizado?: boolean;
+  // Mostra o sabiá acima do título.
+  comSimbolo?: boolean;
 };
 
 const fundos = {
@@ -29,10 +32,19 @@ export function Secao({
   children,
   fundo = "fundo",
   centralizado = false,
+  comSimbolo = false,
 }: Props) {
   const tituloId = `${id}-titulo`;
   const cabecalho = (
     <div className={centralizado ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      {comSimbolo ? (
+        <div className={`mb-5 flex ${centralizado ? "justify-center" : ""}`}>
+          <Simbolo
+            tamanho={56}
+            variante={fundo === "petroleo" ? "claro" : "padrao"}
+          />
+        </div>
+      ) : null}
       {rotulo ? (
         <p
           className={`mb-4 inline-block rounded-full px-4 py-1.5 text-sm font-bold ${
@@ -68,7 +80,7 @@ export function Secao({
       id={id}
       data-secao={id}
       aria-labelledby={titulo ? tituloId : undefined}
-      className={`scroll-mt-20 px-5 py-16 sm:px-8 md:py-24 ${fundos[fundo]}`}
+      className={`scroll-mt-24 px-5 py-16 sm:px-8 md:py-24 ${fundos[fundo]}`}
     >
       <div className="mx-auto max-w-6xl">
         {aoLado ? (

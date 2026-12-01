@@ -49,6 +49,14 @@ export const imagens = {
     autor: "@silverkblack, no Unsplash",
     licenca: licencaUnsplash,
   },
+  estudo: {
+    arquivo: "/img/estudo-leitura.jpg",
+    descricao:
+      "Vista de cima de uma pessoa estudando em uma mesa de madeira, com livros abertos, folhas de anotações e uma xícara de café.",
+    origem: "https://unsplash.com/photos/QiLPQeQSXD0",
+    autor: "@jacobbentzinger, no Unsplash",
+    licenca: licencaUnsplash,
+  },
   lideranca: {
     arquivo: "/img/lideranca.jpg",
     descricao:

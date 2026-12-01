@@ -2,6 +2,7 @@ import { copy } from "@/content/copy";
 import { numeroPesquisa } from "@/lib/dados";
 import { BigNumber } from "@/components/ui/BigNumber";
 import { Cartao } from "@/components/ui/Cartao";
+import { Simbolo } from "@/components/ui/Simbolo";
 import { FonteDado } from "@/components/ui/FonteDado";
 
 // Bloco 1: a lacuna. O par de números que sustenta a tese, em contraste.
@@ -32,7 +33,10 @@ export function BlocoLacuna() {
           </Cartao>
         </div>
 
-        <p className="mx-auto mt-10 max-w-4xl text-center text-3xl leading-tight font-extrabold tracking-tight text-balance md:mt-14 md:text-5xl">
+        <div className="mt-10 flex justify-center md:mt-14">
+          <Simbolo tamanho={56} />
+        </div>
+        <p className="mx-auto mt-5 max-w-4xl text-center text-3xl leading-tight font-extrabold tracking-tight text-balance md:text-5xl">
           {blocoLacuna.ligacao}
         </p>
 

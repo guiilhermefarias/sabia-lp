@@ -9,12 +9,20 @@
 
 export const copy = {
   hero: {
-    selo: "Projeto em validação. Nada está à venda.",
     headline: "Antes de decidir, converse com quem já passou por isso.",
     subheadline:
       "40 minutos, por vídeo, com alguém que viveu a mesma decisão que você está tomando agora. Curadoria humana, não uma lista de perfis para você garimpar.",
-    // Etiquetas curtas abaixo do texto do hero.
-    fichas: ["40 minutos", "Por vídeo", "Curadoria humana"],
+    // Três garantias curtas abaixo dos botões. O ícone é o nome em Icone.tsx.
+    garantias: [
+      { icone: "verificado", texto: "Conselheiros com trajetória verificada" },
+      { icone: "contrato", texto: "Confidencial, por contrato" },
+      { icone: "certo", texto: "Sem aderência, você não paga" },
+    ],
+    // Cartão sobre a foto do hero, com o símbolo do sabiá.
+    curadoria: {
+      titulo: "Curadoria humana",
+      texto: "Uma pessoa lê o seu caso e indica quem viveu algo equivalente.",
+    },
     ctaPrimario: "Quero conversar com alguém",
     ctaSecundario: "Ver como funciona", // âncora para o protótipo
     linkMentor: "Sou profissional experiente e quero aconselhar",
@@ -264,6 +272,11 @@ export const copy = {
         etiqueta: null,
       },
     ],
+    garantia: {
+      titulo: "Sem aderência, você não paga.",
+      texto:
+        "Você paga antes da sessão e o conselheiro só recebe depois. Se a conversa não tiver aderência com o que você descreveu, você não paga.",
+    },
     nota: "Valores previstos para o lançamento. O cadastro não gera cobrança.",
   },
 
@@ -334,6 +347,14 @@ export const copy = {
   faqTitulo: "Perguntas frequentes",
 
   rodape: {
+    aviso: "Projeto em validação. Nada está à venda.",
+    navegacao: "Navegação do rodapé",
+    links: [
+      { texto: "Como funciona", destino: "#como-funciona" },
+      { texto: "Quanto custa", destino: "#preco" },
+      { texto: "Para empresas", destino: "#para-empresas" },
+      { texto: "Perguntas frequentes", destino: "#faq" },
+    ],
     privacidade:
       "Seus dados são usados apenas nesta pesquisa e para falar com você sobre o projeto. Não são vendidos nem compartilhados.",
     encarregado: "Encarregado de dados:",

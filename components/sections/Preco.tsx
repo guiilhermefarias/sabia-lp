@@ -3,7 +3,7 @@ import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
 import { Botao } from "@/components/ui/Botao";
 import { Cartao } from "@/components/ui/Cartao";
-import { Icone } from "@/components/ui/Icone";
+import { Icone, IconeEmCaixa } from "@/components/ui/Icone";
 import { Secao } from "@/components/ui/Secao";
 
 // Os valores vêm de content/planos.ts. Nada é cobrado: o botão leva ao cadastro.
@@ -80,6 +80,15 @@ export function Preco() {
           );
         })}
       </ul>
+      <Cartao className="mt-5 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+        <IconeEmCaixa nome="verificado" />
+        <div>
+          <h3 className="text-xl font-extrabold tracking-tight">
+            {preco.garantia.titulo}
+          </h3>
+          <p className="text-tinta-suave mt-1">{preco.garantia.texto}</p>
+        </div>
+      </Cartao>
       <p className="text-tinta-suave mt-8 text-center text-[0.95rem] font-medium">
         {preco.nota}
       </p>

@@ -18,6 +18,7 @@ export function TresCaminhos() {
       titulo={caminhos.titulo}
       intro={caminhos.subtitulo}
       centralizado
+      comSimbolo
     >
       <div className="grid gap-5 md:grid-cols-3">
         {comuns.map((caminho) => (

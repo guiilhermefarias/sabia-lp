@@ -3,6 +3,8 @@ import { deskResearch } from "@/content/desk-research";
 import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
 import { Cartao } from "@/components/ui/Cartao";
+import { imagens } from "@/content/imagens";
+import { Foto } from "@/components/ui/Foto";
 import { Icone } from "@/components/ui/Icone";
 import { Secao } from "@/components/ui/Secao";
 
@@ -38,12 +40,15 @@ export function PorQuePessoa() {
       {/* O estudo em destaque: a fonte aparece antes da citação. */}
       <Cartao className="mt-5 md:p-4">
         <figure className="grid gap-6 lg:grid-cols-[0.8fr_1.6fr] lg:gap-4">
-          <figcaption className="sobre-escuro bg-petroleo text-fundo flex flex-col justify-between gap-8 rounded-2xl p-6 md:p-8">
-            <span className="bg-ambar-claro text-tinta inline-flex h-14 w-14 items-center justify-center rounded-2xl">
-              <Icone nome="estudo" tamanho={28} />
-            </span>
-            <span>
-              <span className="bg-white/15 text-ambar-claro inline-block rounded-full px-3 py-1 text-sm font-bold">
+          <figcaption className="sobre-escuro bg-petroleo text-fundo flex flex-col rounded-3xl p-3">
+            <Foto
+              imagem={imagens.estudo}
+              proporcao="aspect-[16/10] lg:aspect-auto lg:min-h-48 lg:flex-1"
+              tamanhos="(min-width: 1024px) 380px, 100vw"
+            />
+            <span className="block p-4 md:p-5">
+              <span className="bg-white/15 text-ambar-claro inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-bold">
+                <Icone nome="estudo" tamanho={16} />
                 {porQuePessoa.seloEstudo}
               </span>
               <span className="mt-4 block text-2xl leading-snug font-extrabold tracking-tight">
