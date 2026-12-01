@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { imagens } from "@/content/imagens";
 import { prototipo } from "@/content/prototipo";
@@ -460,13 +461,13 @@ function Depois({
       {/* O ponto de maior intenção da página: leva ao cadastro de verdade. */}
       <div className="sobre-escuro bg-petroleo text-fundo mt-5 rounded-3xl p-5">
         <p className="text-xl leading-tight font-extrabold">{d.ctaTitulo}</p>
-        <a
-          href="#caminho-demanda"
+        <Link
+          href="/participar/decisao?origem=prototipo"
           onClick={aoClicarCta}
           className="bg-ambar-claro text-tinta mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-full px-5 font-bold hover:bg-white"
         >
           {d.cta}
-        </a>
+        </Link>
       </div>
     </div>
   );

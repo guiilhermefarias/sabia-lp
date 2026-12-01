@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { copy } from "@/content/copy";
 import { imagens } from "@/content/imagens";
 import { Botao } from "@/components/ui/Botao";
@@ -26,7 +27,7 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Botao href="#caminho-demanda">{hero.ctaPrimario}</Botao>
+            <Botao href="/participar/decisao?origem=hero">{hero.ctaPrimario}</Botao>
             <Botao href="#prototipo" variante="contorno">
               {hero.ctaSecundario}
             </Botao>
@@ -45,14 +46,14 @@ export function Hero() {
 
           <ul className="mt-5 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
             <li>
-              <a href="#caminho-mentor" className={linkTexto}>
+              <Link href="/participar/conselheiro?origem=hero" className={linkTexto}>
                 {hero.linkMentor}
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#caminho-empresa" className={linkTexto}>
+              <Link href="/participar/empresa?origem=hero" className={linkTexto}>
                 {hero.linkEmpresa}
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

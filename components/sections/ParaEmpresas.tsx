@@ -29,7 +29,7 @@ export function ParaEmpresas() {
             ))}
           </ul>
           <div className="mt-9">
-            <Botao href="#caminho-empresa" variante="claro">
+            <Botao href="/participar/empresa?origem=para-empresas" variante="claro">
               {paraEmpresas.cta}
             </Botao>
           </div>

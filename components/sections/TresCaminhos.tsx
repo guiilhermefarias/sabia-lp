@@ -1,16 +1,22 @@
 import { copy } from "@/content/copy";
+import { Botao } from "@/components/ui/Botao";
 import { Cartao } from "@/components/ui/Cartao";
 import { Secao } from "@/components/ui/Secao";
 
-const aviso =
-  "mt-6 inline-flex self-start rounded-full px-4 py-2 text-sm font-bold";
-
-// Os formulários entram na Fase 3. Até lá, cada cartão mostra um aviso.
+// Os três caminhos de cadastro. Cada botão leva a um formulário.
 export function TresCaminhos() {
   const { caminhos } = copy;
   const comuns = [
-    { id: "caminho-demanda", ...caminhos.demanda },
-    { id: "caminho-mentor", ...caminhos.mentor },
+    {
+      id: "caminho-demanda",
+      destino: "/participar/decisao?origem=caminhos",
+      ...caminhos.demanda,
+    },
+    {
+      id: "caminho-mentor",
+      destino: "/participar/conselheiro?origem=caminhos",
+      ...caminhos.mentor,
+    },
   ];
   return (
     <Secao
@@ -31,7 +37,9 @@ export function TresCaminhos() {
               {caminho.titulo}
             </h3>
             <p className="text-tinta-suave mt-3 flex-1 text-lg">{caminho.texto}</p>
-            <p className={`${aviso} bg-superficie`}>{caminhos.formularioEmBreve}</p>
+            <div className="mt-6 flex flex-col">
+              <Botao href={caminho.destino}>{caminho.cta}</Botao>
+            </div>
           </Cartao>
         ))}
 
@@ -48,7 +56,11 @@ export function TresCaminhos() {
             {caminhos.empresa.titulo}
           </h3>
           <p className="mt-3 flex-1 text-lg">{caminhos.empresa.texto}</p>
-          <p className={`${aviso} bg-white/15`}>{caminhos.formularioEmBreve}</p>
+          <div className="mt-6 flex flex-col">
+            <Botao href="/participar/empresa?origem=caminhos" variante="claro">
+              {caminhos.empresa.cta}
+            </Botao>
+          </div>
         </Cartao>
       </div>
     </Secao>

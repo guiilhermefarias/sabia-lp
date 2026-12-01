@@ -19,6 +19,7 @@ Todo o texto da página fica na pasta `content/`.
 | `content/pesquisa.ts` | números da nossa pesquisa, com base amostral e data |
 | `content/desk-research.ts` | dados de terceiros, com fonte e nível de confiabilidade |
 | `content/site.ts` | nome, e-mails de contato e links |
+| `content/formularios.ts` | perguntas, opções e mensagens dos três formulários |
 
 Passo a passo:
 
@@ -34,6 +35,21 @@ Duas regras que não têm exceção:
 
 - Nenhum número entra na página sem estar em `content/pesquisa.ts` ou `content/desk-research.ts`.
 - Onde houver `null` com o comentário `PENDENTE`, falta um dado real. Troque pelo valor confirmado, nunca por uma estimativa.
+
+## Formulários e banco de dados
+
+Os três formulários ficam em `/participar/decisao`, `/participar/conselheiro` e `/participar/empresa`. As respostas vão para o Supabase.
+
+Para ligar o banco (uma vez só):
+
+1. No Supabase, abra **SQL Editor**, cole o conteúdo de `supabase/migrations/0001_leads_e_eventos.sql` e clique em **Run**. Isso cria as tabelas.
+2. No Supabase, em **Project Settings > API**, copie a **Project URL** e a chave **service_role**.
+3. Na Vercel, em **Settings > Environment Variables**, crie `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `RATE_LIMIT_SALT` (qualquer texto longo e aleatório). Marque Production e Preview.
+4. Faça um novo deploy.
+
+A chave `service_role` dá acesso total ao banco. Ela nunca vai para o GitHub, para o chat ou para um arquivo que não seja `.env.local` (no computador) e as variáveis da Vercel.
+
+Sem essas variáveis, os formulários abrem, mas o envio responde "cadastro temporariamente indisponível".
 
 ## Como ler o painel e exportar os dados
 
