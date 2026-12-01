@@ -152,7 +152,7 @@ Não adicione dependência sem necessidade clara, e justifique qualquer adição
 - Acessibilidade: WCAG 2.1 AA, texto de 17px ou mais, contraste 4.5:1, alvos de 44px, teclado completo (incluindo o protótipo), `<label>` real, erros em `aria-live`, foco visível.
 - Desempenho: LCP abaixo de 2,0s em 4G simulado, sem biblioteca de animação, Lighthouse mobile de 95 ou mais (o CI falha abaixo de 90).
 - Mobile primeiro, a partir de 360px.
-- Design: sóbrio, adulto, confiável. Fundo off-white quente, sem fundo escuro, gradiente ou vidro fosco. Tipografia carrega o design. No máximo três cores além dos neutros. Espaçamento generoso. Sem ícone genérico de biblioteca. Marca: o sabiá, em símbolo simples e discreto.
+- Design: adulto, confiável, com cara de produto de tecnologia real (decisão do Guilherme em 30/11/2026, no lugar do "sóbrio de escritório" do briefing). Fundo off-white quente, cartões brancos arredondados, sem fundo escuro de página, gradiente ou vidro fosco. Pouco texto: prefira cartões curtos, fotos e o carrossel lateral a parágrafos. No máximo três cores além dos neutros. Ícones próprios em `components/ui/Icone.tsx`, sem biblioteca. Marca: o sabiá, em símbolo simples e discreto.
 
 ## GitHub
 
@@ -178,7 +178,7 @@ npm run build      # build de produção
 ## Fases
 
 - [x] Fase 0: repositório, Vercel conectada, CI, estrutura, este arquivo. Falta só ligar a proteção da `main` nas configurações do GitHub.
-- [ ] Fase 1: seções estáticas, big numbers com crédito, imagens registradas.
+- [x] Fase 1: seções estáticas, big numbers com crédito, imagens registradas.
 - [ ] Fase 2: protótipo navegável de nove telas.
 - [ ] Fase 3: Supabase, três formulários, Server Actions, antibot, aviso de lead corporativo.
 - [ ] Fase 4: eventos e `/painel` com H1 a H8 e CSV.
@@ -186,6 +186,14 @@ npm run build      # build de produção
 
 ## Decisões já tomadas
 
+- Preço (decisão do Guilherme em 30/11/2026, no lugar da regra do briefing de nunca mostrar a faixa como preço): a seção "Quanto custa" mostra planos e valores de forma objetiva, como produto real, para medir se o preço é aceito. Valores em `content/planos.ts`; só entram os confirmados pelo grupo (sessão de R$ 249 a R$ 299). Alta liderança aparece como "Acima de" o teto e empresas como "Sob consulta", porque não há valor definido. Nada é cobrado, a nota "O cadastro não gera cobrança" e o selo do hero ficam. Não escreva alegações de uso que não existem ("mais vendido", "mais procurado").
+- Layout no desktop: não deixar título sozinho com metade da tela vazia. Use `aoLado` do `Secao` (cartão ou gráfico ao lado do título) ou `centralizado`. Carrossel mostra um slide largo por vez (foto de um lado, texto do outro), com contador.
+- Fontes de pesquisa em destaque: o estudo G1 aparece em painel próprio com selo "Estudo revisado por pares"; `FonteDado` leva ícone. As ressalvas continuam obrigatórias.
+- Selo "Projeto em validação. Nada está à venda." saiu do hero por decisão do Guilherme (30/11/2026) e foi para o rodapé (`copy.rodape.aviso`). O vínculo acadêmico continua no rodapé e a nota "O cadastro não gera cobrança" continua na seção de preço. Não remover esses três.
+- Marca: o sabiá (`components/ui/Simbolo.tsx`, variante "claro" sobre o verde) aparece com destaque na barra do topo e se repete ao longo da página: cartão sobre a foto do hero, bloco 1, "O SabIA é", "Três formas de participar", rodapé e favicon (`app/icon.svg`).
+- Confiança: três garantias no hero e cartão de garantia abaixo dos planos ("Sem aderência, você não paga"). Só entram garantias que estão no briefing.
+- Direção visual atual: off-white neutro, verde-petróleo como cor principal e âmbar como acento, Plus Jakarta Sans em tudo (títulos em extrabold), cantos arredondados (`rounded-3xl` nos cartões e fotos, `rounded-full` nos botões), barra de navegação fixa no topo e "Como funciona" em carrossel com rolagem lateral (`components/ui/Carrossel.tsx`, só CSS scroll-snap). Cores em `app/globals.css`. O âmbar não tem contraste para texto sobre fundo claro: use só em detalhes e, como texto, apenas sobre o verde-petróleo.
+- O verde-petróleo aparece como fundo só no caminho corporativo (seção "para empresas" e cartão), como destaque próprio. O resto da página é claro.
 - Domínio: subdomínio da Vercel.
 - Caminho corporativo: contato manual, sem link de agendamento.
 - Fotografia de banco de imagens aprovada, nos termos da seção "Imagens".
@@ -199,7 +207,9 @@ npm run build      # build de produção
 
 ## Pendências
 
-- Direção visual: três propostas feitas (A editorial quente, B escritório sóbrio em verde-petróleo e âmbar, C família única sem serifa). Recomendação: B. Aguardando escolha.
+- Liberar os previews da Vercel para o grupo: desligar "Vercel Authentication" em Settings > Deployment Protection (configuração da conta do Guilherme).
+- Links do rodapé para `/privacidade`, `/excluir-dados` e `/aprendizados` entram na Fase 5, junto com as páginas.
+- O CTA "Ver como funciona" do hero aponta para `#como-funciona` até o protótipo existir (Fase 2).
 - E-mail do encarregado de dados e e-mail que recebe os leads corporativos (`content/site.ts`).
 - Usuários do GitHub de Aline, Eduardo e Marcelo, para adicionar como colaboradores.
 - Definição de "perfil qualificado" em H4. Proposta: aceita o repasse e tem 10 anos ou mais de experiência.

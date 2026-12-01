@@ -8,21 +8,34 @@
 // - Faixa de preço nunca é apresentada como preço vigente.
 
 export const copy = {
-  // Página provisória, até a Fase 1 entrar no ar.
-  emConstrucao: {
-    selo: "Projeto em validação. Nada está à venda.",
-    texto: "Página em construção.",
-  },
-
   hero: {
-    selo: "Projeto em validação. Nada está à venda.",
     headline: "Antes de decidir, converse com quem já passou por isso.",
     subheadline:
       "40 minutos, por vídeo, com alguém que viveu a mesma decisão que você está tomando agora. Curadoria humana, não uma lista de perfis para você garimpar.",
+    // Três garantias curtas abaixo dos botões. O ícone é o nome em Icone.tsx.
+    garantias: [
+      { icone: "verificado", texto: "Conselheiros com trajetória verificada" },
+      { icone: "contrato", texto: "Confidencial, por contrato" },
+      { icone: "certo", texto: "Sem aderência, você não paga" },
+    ],
+    // Cartão sobre a foto do hero, com o símbolo do sabiá.
+    curadoria: {
+      titulo: "Curadoria humana",
+      texto: "Uma pessoa lê o seu caso e indica quem viveu algo equivalente.",
+    },
     ctaPrimario: "Quero conversar com alguém",
     ctaSecundario: "Ver como funciona", // âncora para o protótipo
     linkMentor: "Sou profissional experiente e quero aconselhar",
     linkEmpresa: "Quero levar para minha empresa",
+  },
+
+  // Barra de navegação do topo.
+  nav: {
+    rotulo: "Navegação principal",
+    comoFunciona: "Como funciona",
+    empresas: "Para empresas",
+    perguntas: "Perguntas",
+    cta: "Quero conversar",
   },
 
   // Bloco 1, logo abaixo do hero: a lacuna. Pesquisa própria, base demanda.
@@ -44,11 +57,15 @@ export const copy = {
 
   problema: {
     titulo: "A resposta você já tem. Falta a consequência.",
-    paragrafos: [
-      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Prós, contras, frameworks. Tudo correto e nada que te ajude a dormir.",
-      "O que falta não é informação. É alguém que já aceitou aquela proposta, já abriu mão daquela sociedade, já mudou de área aos 45, e sabe o que ninguém escreve: o que dói depois, o que parecia grande e não era, o que parecia pequeno e custou caro.",
-      "Essa pessoa existe. Ela só não está acessível para você.",
+    abertura:
+      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Tudo correto e nada que te ajude a dormir.",
+    cartoesTitulo: "Quem já viveu sabe o que ninguém escreve:",
+    cartoes: [
+      "O que dói depois.",
+      "O que parecia grande e não era.",
+      "O que parecia pequeno e custou caro.",
     ],
+    fecho: "Essa pessoa existe. Ela só não está acessível para você.",
   },
 
   // Bloco 2, na seção do problema: a insatisfação. Base avaliacaoIa.
@@ -56,18 +73,35 @@ export const copy = {
     dado: "iaInsatisfacao",
     frase:
       "de quem recorreu à IA nesses momentos disse que faltou alguém que tivesse vivido aquilo.",
-    abertura:
-      "{iaFaltouVivencia} disseram que a IA ajudou a organizar a informação mas faltou a vivência, e {iaNaoAjudou} disseram que não ajudou porque queriam falar com uma pessoa.",
+    // Legenda do gráfico de barra. A ordem é a ordem das fatias.
+    legenda: [
+      { dado: "iaFaltouVivencia", rotulo: "A IA organizou, mas faltou a vivência" },
+      { dado: "iaNaoAjudou", rotulo: "Não ajudou: queria falar com uma pessoa" },
+      { dado: "iaBastou", rotulo: "A IA bastou" },
+    ],
+    graficoDescricao: "Como avaliaram a ajuda da IA:",
   },
 
   // Bloco 3: declaração grande, não estatística. Evidência G1 do desk research.
   // A ressalva metodológica é obrigatória e vem de desk-research.ts.
   porQuePessoa: {
     titulo: "A IA resolve o factual. O resto não.",
+    seloEstudo: "Estudo revisado por pares",
     declaracao:
       "Sete experimentos pré-registrados mostraram que, quando uma comunicação emocional é percebida como escrita por IA, ela é considerada menos autêntica. O efeito praticamente desaparece quando o conteúdo é factual.",
-    leitura:
-      "A IA resolve o factual. No emocional, saber que tem uma pessoa do outro lado muda o valor do que foi dito.",
+    comparativo: [
+      {
+        rotulo: "Factual",
+        titulo: "A IA resolve",
+        texto: "Prós, contras, cenários, números.",
+      },
+      {
+        rotulo: "Emocional",
+        titulo: "Precisa de uma pessoa",
+        texto:
+          "Saber que tem alguém do outro lado muda o valor do que foi dito.",
+      },
+    ],
     // Contexto de mercado (níveis 4 e 5): sempre em corpo de texto, nunca número grande.
     contexto:
       "Em paralelo, a preferência do consumidor por conteúdo gerado por IA caiu de {g7Antes} para {g7Depois} em três anos, segundo levantamento da agência Billion Dollar Boy, e a WGSN projeta que evidência de humanidade será a próxima vantagem competitiva.",
@@ -77,6 +111,12 @@ export const copy = {
 
   comoFunciona: {
     titulo: "Como funciona",
+    dica: "Arraste para o lado",
+    regiao: "Os três passos, em cartões",
+    anterior: "Passo anterior",
+    proximo: "Próximo passo",
+    rotuloPasso: "Passo",
+    contador: "{atual} de {total}",
     passos: [
       {
         titulo: "Você descreve a decisão, não o cargo que procura.",
@@ -117,19 +157,46 @@ export const copy = {
   confidencialidade: {
     titulo: "O que você conta na sessão não sai dela.",
     itens: [
-      "Todo conselheiro assina um contrato de confidencialidade antes de entrar na base.",
-      "A sessão não é gravada por padrão.",
-      "O que você escreve na triagem é lido apenas pela curadoria e pelo conselheiro indicado.",
-      "Você pode pedir a exclusão dos seus dados a qualquer momento.",
+      {
+        titulo: "Contrato assinado",
+        texto:
+          "Todo conselheiro assina um contrato de confidencialidade antes de entrar na base.",
+      },
+      {
+        titulo: "Sem gravação",
+        texto: "A sessão não é gravada por padrão.",
+      },
+      {
+        titulo: "Só lê quem precisa",
+        texto:
+          "O que você escreve na triagem é lido apenas pela curadoria e pelo conselheiro indicado.",
+      },
+      {
+        titulo: "Você apaga quando quiser",
+        texto: "Você pode pedir a exclusão dos seus dados a qualquer momento.",
+      },
     ],
   },
 
   quemAconselha: {
     titulo: "Quem aconselha",
-    paragrafos: [
-      "Todo conselheiro passa por verificação de trajetória antes de entrar. Cada sessão é avaliada pelo usuário, e a avaliação afeta o nível do conselheiro dentro da plataforma. Quem para de entregar aderência perde o selo.",
-      "O SabIA não está criando essa oferta, está organizando o que já acontece de forma desestruturada.",
+    cartoes: [
+      {
+        titulo: "Trajetória verificada",
+        texto: "Todo conselheiro passa por verificação antes de entrar.",
+      },
+      {
+        titulo: "Avaliado a cada sessão",
+        texto:
+          "A avaliação do usuário afeta o nível do conselheiro dentro da plataforma.",
+      },
+      {
+        titulo: "Aderência ou perde o selo",
+        texto: "Quem para de entregar aderência perde o selo.",
+      },
     ],
+    fecho:
+      "O SabIA não está criando essa oferta, está organizando o que já acontece de forma desestruturada.",
   },
 
   // Bloco 5, na seção "quem aconselha": a oferta que já existe. Base oferta.
@@ -153,11 +220,64 @@ export const copy = {
       "{interesseCompartilhar} declararam interesse, {interesseTalvez} responderam \"talvez\", e ninguém respondeu \"não\".",
   },
 
+  // Os valores vêm de content/planos.ts. {precoMin} e {precoMax} são
+  // preenchidos pelo código. Nada é cobrado no cadastro.
   preco: {
-    titulo: "Quanto deve custar?",
-    paragrafos: [
-      "Ainda não definimos. A faixa em estudo é de R$ 249 a R$ 299 por sessão de 40 minutos, com uma faixa mais alta para conselheiros de alta liderança. Queremos ouvir você antes de decidir, e a pergunta está no formulário.",
+    titulo: "Quanto custa",
+    intro: "Você paga por sessão, só quando precisa.",
+    planos: [
+      {
+        id: "sessao",
+        nome: "Sessão",
+        preco: "{precoMin} a {precoMax}",
+        unidade: "por sessão de 40 minutos",
+        descricao: "Uma conversa com quem já viveu a sua decisão.",
+        itens: [
+          "Até duas indicações da curadoria, com justificativa",
+          "40 minutos por vídeo",
+          "Sem aderência, você não paga",
+        ],
+        cta: "Quero conversar com alguém",
+        destino: "#caminho-demanda",
+        etiqueta: "Para começar",
+      },
+      {
+        id: "alta-lideranca",
+        nome: "Alta liderança",
+        preco: "Acima de {precoMax}",
+        unidade: "por sessão de 40 minutos",
+        descricao: "Conselheiros que ocuparam posições de alta liderança.",
+        itens: [
+          "Mesma curadoria, caso a caso",
+          "40 minutos por vídeo",
+          "Sem aderência, você não paga",
+        ],
+        cta: "Quero conversar com alguém",
+        destino: "#caminho-demanda",
+        etiqueta: null,
+      },
+      {
+        id: "empresas",
+        nome: "Para empresas",
+        preco: "Sob consulta",
+        unidade: "para as lideranças da sua empresa",
+        descricao: "Conselheiros de fora, indicados caso a caso.",
+        itens: [
+          "Conversas individuais e sigilosas",
+          "Indicação com justificativa por escrito",
+          "Começa com uma conversa de 20 minutos",
+        ],
+        cta: "Pedir uma conversa",
+        destino: "#caminho-empresa",
+        etiqueta: null,
+      },
     ],
+    garantia: {
+      titulo: "Sem aderência, você não paga.",
+      texto:
+        "Você paga antes da sessão e o conselheiro só recebe depois. Se a conversa não tiver aderência com o que você descreveu, você não paga.",
+    },
+    nota: "Valores previstos para o lançamento. O cadastro não gera cobrança.",
   },
 
   // Bloco 4, antes da seção corporativa: o valor da mentoria. Evidência E4 (nível 5):
@@ -179,7 +299,87 @@ export const copy = {
       "Pequenos negócios que receberam mentoria sobreviveram mais de cinco anos em {e1Sobreviveram} dos casos, o dobro da taxa dos não mentorados, segundo levantamento da U.S. Small Business Administration. E um terço dos empreendedores bem-sucedidos contou com mentor, contra {e5Fracassaram} dos que fracassaram.",
   },
 
-  // PENDENTE (Fase 1): o briefing não traz copy para a seção "para empresas",
-  // para os três cartões de caminho nem para as respostas do FAQ.
-  // Os rascunhos entram na Fase 1, marcados para revisão do grupo.
+  // ---------------------------------------------------------------------
+  // RASCUNHOS PARA REVISÃO DO GRUPO
+  // O briefing não traz copy para os trechos abaixo. Foram escritos na
+  // Fase 1 e precisam de aprovação. As respostas do FAQ estão em faq.ts.
+  // ---------------------------------------------------------------------
+
+  blocoMentoriaTitulo: "Quem decide com um mentor erra menos.",
+
+  paraEmpresas: {
+    rotulo: "Para empresas",
+    titulo: "Um conselheiro de fora para quem lidera aí dentro.",
+    texto:
+      "Quem lidera costuma decidir sozinho. O SabIA indica, caso a caso, uma pessoa de fora que já viveu a mesma situação.",
+    pontos: [
+      "Conversa individual, sigilosa e pontual",
+      "Indicação caso a caso, com justificativa por escrito",
+      "Sem produto nem preço fechados: queremos ouvir sua empresa",
+    ],
+    cta: "Pedir uma conversa de 20 minutos",
+  },
+
+  caminhos: {
+    titulo: "A decisão é sua. Você só não precisa tomá-la sozinho.",
+    subtitulo:
+      "Escolha por onde começar. Nenhum cadastro gera cobrança ou compromisso.",
+    // Aviso temporário. Sai quando os formulários entrarem, na Fase 3.
+    formularioEmBreve: "O formulário entra no ar em breve.",
+    demanda: {
+      titulo: "Tenho uma decisão que não me deixa dormir",
+      texto:
+        "Conte a situação e diga quanto valeria conversar com quem já passou por ela.",
+    },
+    mentor: {
+      titulo: "O que eu vivi pode poupar alguém",
+      texto:
+        "Sua experiência chega a quem está passando agora pelo que você já passou. Você diz em que condições.",
+    },
+    empresa: {
+      rotulo: "Para empresas",
+      titulo: "Quem lidera na minha empresa decide sozinho",
+      texto:
+        "Leve às suas lideranças alguém de fora que já viveu a mesma situação. Começa com uma conversa de 20 minutos.",
+    },
+  },
+
+  faqTitulo: "Perguntas frequentes",
+
+  rodape: {
+    aviso: "Projeto em validação. Nada está à venda.",
+    navegacao: "Navegação do rodapé",
+    links: [
+      { texto: "Como funciona", destino: "#como-funciona" },
+      { texto: "Quanto custa", destino: "#preco" },
+      { texto: "Para empresas", destino: "#para-empresas" },
+      { texto: "Perguntas frequentes", destino: "#faq" },
+    ],
+    privacidade:
+      "Seus dados são usados apenas nesta pesquisa e para falar com você sobre o projeto. Não são vendidos nem compartilhados.",
+    encarregado: "Encarregado de dados:",
+  },
+
+  // Texto dos créditos de fonte. Usado pelo componente FonteDado.
+  fontes: {
+    pesquisa:
+      "Pesquisa própria do grupo, {base}, {data}. Amostra pequena e exploratória.",
+    desk: "Fonte: {fonte}.",
+    natureza: {
+      4: "Previsão de consultoria de tendências.",
+      5: "Dado de compilação de mercado, não revisado por pares.",
+    },
+    ressalva: "Ressalva:",
+  },
+
+  acessibilidade: {
+    pularParaConteudo: "Pular para o conteúdo",
+  },
+
+  // Avisos que só aparecem em desenvolvimento, nunca em produção.
+  dev: {
+    pendente: "PENDENTE: confirmar com o grupo",
+    emailEncarregado:
+      "Falta o e-mail do encarregado de dados em content/site.ts.",
+  },
 } as const;
