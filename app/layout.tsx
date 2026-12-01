@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { copy } from "@/content/copy";
 import { permiteIndexacao, site } from "@/content/site";
+import { RegistroDeVisita } from "@/components/RegistroDeVisita";
 import "./globals.css";
 
 // next/font baixa as fontes no build e serve do próprio site:
@@ -34,6 +35,7 @@ export default function RootLayout({
         >
           {copy.acessibilidade.pularParaConteudo}
         </a>
+        <RegistroDeVisita />
         {children}
       </body>
     </html>
