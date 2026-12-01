@@ -148,11 +148,17 @@ export const prototipo = {
     },
     depois: {
       titulo: "A conversa teve aderência com o que você descreveu?",
-      ajuda: "Perguntamos aderência, não satisfação. É isso que mantém o selo do conselheiro.",
+      ajuda:
+        "Aderência é o conselheiro ter vivido algo equivalente ao que você descreveu. Não perguntamos se a decisão ficou resolvida.",
       opcoes: [
         { id: "sim", texto: "Sim", retorno: "Obrigado. A avaliação conta para o nível do conselheiro." },
         { id: "parte", texto: "Em parte", retorno: "Obrigado. A curadoria vai ler a sua avaliação." },
-        { id: "nao", texto: "Não", retorno: "Sem aderência, você não paga por esta sessão." },
+        {
+          id: "nao",
+          texto: "Não",
+          retorno:
+            "Registrado. A curadoria compara a conversa com a justificativa da indicação e, sem aderência, devolve o valor.",
+        },
       ],
       resumoTitulo: "Resumo da sua conversa",
       salvar: "Salvar resumo",

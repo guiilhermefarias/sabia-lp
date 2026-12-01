@@ -273,9 +273,12 @@ export const copy = {
       },
     ],
     garantia: {
+      // RASCUNHO: a regra da garantia ainda precisa ser fechada pelo grupo.
+      // A garantia é de aderência (o conselheiro viveu algo equivalente ao
+      // que foi descrito), não de resultado. Quem avalia é a curadoria.
       titulo: "Sem aderência, você não paga.",
       texto:
-        "Você paga antes da sessão e o conselheiro só recebe depois. Se a conversa não tiver aderência com o que você descreveu, você não paga.",
+        "Aderência quer dizer que o conselheiro viveu, de fato, uma situação equivalente à que você descreveu. Se não foi o caso, você avisa, a curadoria compara com a justificativa da indicação e devolve o valor. Você paga antes da sessão e o conselheiro só recebe depois.",
     },
     nota: "Valores previstos para o lançamento. O cadastro não gera cobrança.",
   },
