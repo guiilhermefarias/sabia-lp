@@ -4,6 +4,7 @@ import { ComoFunciona } from "@/components/sections/ComoFunciona";
 import { Confidencialidade } from "@/components/sections/Confidencialidade";
 import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { Nav } from "@/components/sections/Nav";
 import { OQueE } from "@/components/sections/OQueE";
 import { ParaEmpresas } from "@/components/sections/ParaEmpresas";
 import { PorQuePessoa } from "@/components/sections/PorQuePessoa";
@@ -17,6 +18,7 @@ import { TresCaminhos } from "@/components/sections/TresCaminhos";
 export default function Home() {
   return (
     <>
+      <Nav />
       <Hero />
       <main id="conteudo">
         <BlocoLacuna />

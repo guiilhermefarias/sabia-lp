@@ -13,10 +13,21 @@ export const copy = {
     headline: "Antes de decidir, converse com quem já passou por isso.",
     subheadline:
       "40 minutos, por vídeo, com alguém que viveu a mesma decisão que você está tomando agora. Curadoria humana, não uma lista de perfis para você garimpar.",
+    // Etiquetas curtas abaixo do texto do hero.
+    fichas: ["40 minutos", "Por vídeo", "Curadoria humana"],
     ctaPrimario: "Quero conversar com alguém",
     ctaSecundario: "Ver como funciona", // âncora para o protótipo
     linkMentor: "Sou profissional experiente e quero aconselhar",
     linkEmpresa: "Quero levar para minha empresa",
+  },
+
+  // Barra de navegação do topo.
+  nav: {
+    rotulo: "Navegação principal",
+    comoFunciona: "Como funciona",
+    empresas: "Para empresas",
+    perguntas: "Perguntas",
+    cta: "Quero conversar",
   },
 
   // Bloco 1, logo abaixo do hero: a lacuna. Pesquisa própria, base demanda.
@@ -38,11 +49,15 @@ export const copy = {
 
   problema: {
     titulo: "A resposta você já tem. Falta a consequência.",
-    paragrafos: [
-      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Prós, contras, frameworks. Tudo correto e nada que te ajude a dormir.",
-      "O que falta não é informação. É alguém que já aceitou aquela proposta, já abriu mão daquela sociedade, já mudou de área aos 45, e sabe o que ninguém escreve: o que dói depois, o que parecia grande e não era, o que parecia pequeno e custou caro.",
-      "Essa pessoa existe. Ela só não está acessível para você.",
+    abertura:
+      "Você pergunta para a IA e recebe uma resposta estruturada em segundos. Tudo correto e nada que te ajude a dormir.",
+    cartoesTitulo: "Quem já viveu sabe o que ninguém escreve:",
+    cartoes: [
+      "O que dói depois.",
+      "O que parecia grande e não era.",
+      "O que parecia pequeno e custou caro.",
     ],
+    fecho: "Essa pessoa existe. Ela só não está acessível para você.",
   },
 
   // Bloco 2, na seção do problema: a insatisfação. Base avaliacaoIa.
@@ -60,8 +75,19 @@ export const copy = {
     titulo: "A IA resolve o factual. O resto não.",
     declaracao:
       "Sete experimentos pré-registrados mostraram que, quando uma comunicação emocional é percebida como escrita por IA, ela é considerada menos autêntica. O efeito praticamente desaparece quando o conteúdo é factual.",
-    leitura:
-      "A IA resolve o factual. No emocional, saber que tem uma pessoa do outro lado muda o valor do que foi dito.",
+    comparativo: [
+      {
+        rotulo: "Factual",
+        titulo: "A IA resolve",
+        texto: "Prós, contras, cenários, números.",
+      },
+      {
+        rotulo: "Emocional",
+        titulo: "Precisa de uma pessoa",
+        texto:
+          "Saber que tem alguém do outro lado muda o valor do que foi dito.",
+      },
+    ],
     // Contexto de mercado (níveis 4 e 5): sempre em corpo de texto, nunca número grande.
     contexto:
       "Em paralelo, a preferência do consumidor por conteúdo gerado por IA caiu de {g7Antes} para {g7Depois} em três anos, segundo levantamento da agência Billion Dollar Boy, e a WGSN projeta que evidência de humanidade será a próxima vantagem competitiva.",
@@ -71,6 +97,11 @@ export const copy = {
 
   comoFunciona: {
     titulo: "Como funciona",
+    dica: "Arraste para o lado",
+    regiao: "Os três passos, em cartões",
+    anterior: "Passo anterior",
+    proximo: "Próximo passo",
+    rotuloPasso: "Passo",
     passos: [
       {
         titulo: "Você descreve a decisão, não o cargo que procura.",
@@ -111,19 +142,46 @@ export const copy = {
   confidencialidade: {
     titulo: "O que você conta na sessão não sai dela.",
     itens: [
-      "Todo conselheiro assina um contrato de confidencialidade antes de entrar na base.",
-      "A sessão não é gravada por padrão.",
-      "O que você escreve na triagem é lido apenas pela curadoria e pelo conselheiro indicado.",
-      "Você pode pedir a exclusão dos seus dados a qualquer momento.",
+      {
+        titulo: "Contrato assinado",
+        texto:
+          "Todo conselheiro assina um contrato de confidencialidade antes de entrar na base.",
+      },
+      {
+        titulo: "Sem gravação",
+        texto: "A sessão não é gravada por padrão.",
+      },
+      {
+        titulo: "Só lê quem precisa",
+        texto:
+          "O que você escreve na triagem é lido apenas pela curadoria e pelo conselheiro indicado.",
+      },
+      {
+        titulo: "Você apaga quando quiser",
+        texto: "Você pode pedir a exclusão dos seus dados a qualquer momento.",
+      },
     ],
   },
 
   quemAconselha: {
     titulo: "Quem aconselha",
-    paragrafos: [
-      "Todo conselheiro passa por verificação de trajetória antes de entrar. Cada sessão é avaliada pelo usuário, e a avaliação afeta o nível do conselheiro dentro da plataforma. Quem para de entregar aderência perde o selo.",
-      "O SabIA não está criando essa oferta, está organizando o que já acontece de forma desestruturada.",
+    cartoes: [
+      {
+        titulo: "Trajetória verificada",
+        texto: "Todo conselheiro passa por verificação antes de entrar.",
+      },
+      {
+        titulo: "Avaliado a cada sessão",
+        texto:
+          "A avaliação do usuário afeta o nível do conselheiro dentro da plataforma.",
+      },
+      {
+        titulo: "Aderência ou perde o selo",
+        texto: "Quem para de entregar aderência perde o selo.",
+      },
     ],
+    fecho:
+      "O SabIA não está criando essa oferta, está organizando o que já acontece de forma desestruturada.",
   },
 
   // Bloco 5, na seção "quem aconselha": a oferta que já existe. Base oferta.
@@ -149,9 +207,9 @@ export const copy = {
 
   preco: {
     titulo: "Quanto deve custar?",
-    paragrafos: [
-      "Ainda não definimos. A faixa em estudo é de R$ 249 a R$ 299 por sessão de 40 minutos, com uma faixa mais alta para conselheiros de alta liderança. Queremos ouvir você antes de decidir, e a pergunta está no formulário.",
-    ],
+    destaque: "Ainda não definimos.",
+    texto:
+      "A faixa em estudo é de R$ 249 a R$ 299 por sessão de 40 minutos, com uma faixa mais alta para conselheiros de alta liderança. Queremos ouvir você antes de decidir, e a pergunta está no formulário.",
   },
 
   // Bloco 4, antes da seção corporativa: o valor da mentoria. Evidência E4 (nível 5):
@@ -184,10 +242,12 @@ export const copy = {
   paraEmpresas: {
     rotulo: "Para empresas",
     titulo: "Um conselheiro de fora para quem lidera aí dentro.",
-    paragrafos: [
-      "Quem lidera costuma decidir sozinho. Dentro da empresa, quase nunca existe alguém com quem falar sobre a decisão sem que isso vire política interna.",
-      "O SabIA indica, caso a caso, uma pessoa de fora que já viveu a mesma situação. A conversa é individual, sigilosa e pontual.",
-      "Ainda não temos produto corporativo nem preço. Queremos 20 minutos para entender o desafio de liderança da sua empresa.",
+    texto:
+      "Quem lidera costuma decidir sozinho. O SabIA indica, caso a caso, uma pessoa de fora que já viveu a mesma situação.",
+    pontos: [
+      "Conversa individual, sigilosa e pontual",
+      "Indicação caso a caso, com justificativa por escrito",
+      "Sem produto nem preço fechados: queremos ouvir sua empresa",
     ],
     cta: "Pedir uma conversa de 20 minutos",
   },

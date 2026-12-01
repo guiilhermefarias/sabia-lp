@@ -5,9 +5,8 @@ type Props = {
   titulo?: string;
   rotulo?: string;
   children: ReactNode;
-  // "texto" para leitura corrida, "larga" para grades, fotos e números.
-  largura?: "texto" | "larga";
   fundo?: "fundo" | "superficie" | "petroleo";
+  centralizado?: boolean;
 };
 
 const fundos = {
@@ -22,8 +21,8 @@ export function Secao({
   titulo,
   rotulo,
   children,
-  largura = "texto",
   fundo = "fundo",
+  centralizado = false,
 }: Props) {
   const tituloId = `${id}-titulo`;
   return (
@@ -31,28 +30,30 @@ export function Secao({
       id={id}
       data-secao={id}
       aria-labelledby={titulo ? tituloId : undefined}
-      className={`scroll-mt-6 px-5 py-16 sm:px-8 md:py-28 ${fundos[fundo]}`}
+      className={`scroll-mt-20 px-5 py-16 sm:px-8 md:py-24 ${fundos[fundo]}`}
     >
-      <div
-        className={`mx-auto ${largura === "larga" ? "max-w-6xl" : "max-w-2xl"}`}
-      >
-        {rotulo ? (
-          <p
-            className={`mb-4 text-sm font-semibold tracking-widest uppercase ${
-              fundo === "petroleo" ? "text-ambar-claro" : "text-petroleo"
-            }`}
-          >
-            {rotulo}
-          </p>
-        ) : null}
-        {titulo ? (
-          <h2
-            id={tituloId}
-            className="font-titulo mb-8 max-w-3xl text-4xl leading-[1.1] font-medium text-balance md:mb-10 md:text-5xl"
-          >
-            {titulo}
-          </h2>
-        ) : null}
+      <div className="mx-auto max-w-6xl">
+        <div className={centralizado ? "mx-auto max-w-3xl text-center" : ""}>
+          {rotulo ? (
+            <p
+              className={`mb-4 inline-block rounded-full px-4 py-1.5 text-sm font-bold ${
+                fundo === "petroleo"
+                  ? "bg-white/15 text-ambar-claro"
+                  : "bg-petroleo-claro text-petroleo"
+              }`}
+            >
+              {rotulo}
+            </p>
+          ) : null}
+          {titulo ? (
+            <h2
+              id={tituloId}
+              className="mb-8 max-w-3xl text-[2rem] leading-[1.12] font-extrabold tracking-tight text-balance md:mb-12 md:text-5xl"
+            >
+              {titulo}
+            </h2>
+          ) : null}
+        </div>
         {children}
       </div>
     </section>

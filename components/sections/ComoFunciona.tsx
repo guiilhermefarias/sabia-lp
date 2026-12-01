@@ -1,37 +1,49 @@
 import { copy } from "@/content/copy";
 import { imagens } from "@/content/imagens";
+import { Carrossel } from "@/components/ui/Carrossel";
 import { Foto } from "@/components/ui/Foto";
 import { Secao } from "@/components/ui/Secao";
 
+// Uma foto por passo, na mesma ordem de copy.comoFunciona.passos.
+const fotos = [
+  imagens.passoDescrever,
+  imagens.passoCuradoria,
+  imagens.conversaVideo,
+];
+
+// Os três passos em cartões com rolagem lateral.
 export function ComoFunciona() {
   const { comoFunciona } = copy;
   return (
-    <Secao id="como-funciona" titulo={comoFunciona.titulo} largura="larga">
-      <div className="grid items-start gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <ol className="space-y-12">
-          {comoFunciona.passos.map((passo, indice) => (
-            <li key={passo.titulo} className="grid gap-x-6 sm:grid-cols-[5rem_1fr]">
-              <span
-                aria-hidden="true"
-                className="font-titulo text-petroleo text-7xl leading-none font-medium md:text-8xl"
-              >
-                {indice + 1}
-              </span>
-              <div className="mt-3 sm:mt-1">
-                <h3 className="font-titulo text-2xl leading-snug font-medium">
-                  {passo.titulo}
-                </h3>
-                <p className="text-tinta-suave mt-2 text-lg">{passo.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <Foto
-          imagem={imagens.conversaVideo}
-          proporcao="aspect-[5/4]"
-          tamanhos="(min-width: 1024px) 42vw, 100vw"
-        />
-      </div>
+    <Secao id="como-funciona" titulo={comoFunciona.titulo} fundo="superficie">
+      <Carrossel
+        rotulo={comoFunciona.regiao}
+        anterior={comoFunciona.anterior}
+        proximo={comoFunciona.proximo}
+        dica={comoFunciona.dica}
+      >
+        {comoFunciona.passos.map((passo, indice) => (
+          <article
+            key={passo.titulo}
+            className="shadow-cartao flex w-[86%] shrink-0 snap-start flex-col rounded-3xl bg-white p-3 sm:w-[58%] lg:w-[42%]"
+          >
+            <Foto
+              imagem={fotos[indice]}
+              proporcao="aspect-[4/3]"
+              tamanhos="(min-width: 1024px) 40vw, (min-width: 640px) 58vw, 86vw"
+            />
+            <div className="p-4 md:p-5">
+              <p className="bg-petroleo inline-flex rounded-full px-3 py-1 text-sm font-bold text-white">
+                {comoFunciona.rotuloPasso} {indice + 1}
+              </p>
+              <h3 className="mt-4 text-2xl leading-snug font-extrabold tracking-tight">
+                {passo.titulo}
+              </h3>
+              <p className="text-tinta-suave mt-2">{passo.texto}</p>
+            </div>
+          </article>
+        ))}
+      </Carrossel>
     </Secao>
   );
 }

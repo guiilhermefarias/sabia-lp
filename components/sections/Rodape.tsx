@@ -10,7 +10,7 @@ export function Rodape() {
   return (
     <footer className="border-linha border-t px-5 py-12 sm:px-8">
       <div className="text-tinta-suave mx-auto max-w-6xl space-y-4">
-        <p className="font-titulo text-tinta flex items-center gap-2 text-xl font-medium">
+        <p className="text-tinta flex items-center gap-2 text-xl font-extrabold tracking-tight">
           <Simbolo tamanho={24} />
           {site.nome}
         </p>

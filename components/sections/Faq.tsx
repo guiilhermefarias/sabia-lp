@@ -6,23 +6,23 @@ import { Secao } from "@/components/ui/Secao";
 export function Faq() {
   return (
     <Secao id="faq" titulo={copy.faqTitulo} fundo="superficie">
-      <div className="border-linha border-t">
+      <div className="max-w-3xl space-y-3">
         {faq.map((item) => (
           <details
             key={item.id}
             data-faq={item.id}
-            className="border-linha group border-b"
+            className="shadow-cartao group rounded-3xl bg-white px-6"
           >
-            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-xl font-semibold [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-bold [&::-webkit-details-marker]:hidden">
               {item.pergunta}
               <span
                 aria-hidden="true"
-                className="font-titulo text-petroleo text-3xl transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                className="bg-petroleo-claro text-petroleo inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none"
               >
                 +
               </span>
             </summary>
-            <p className="text-tinta-suave pb-6 text-lg">{item.resposta}</p>
+            <p className="text-tinta-suave pb-6">{item.resposta}</p>
           </details>
         ))}
       </div>

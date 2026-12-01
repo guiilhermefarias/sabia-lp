@@ -13,13 +13,13 @@ export function BigNumber({ numero, frase, sobreEscuro = false }: ItemProps) {
   return (
     <div>
       <p
-        className={`font-titulo text-6xl leading-none font-medium tracking-tight md:text-8xl ${
+        className={`text-6xl leading-none font-extrabold tracking-tighter md:text-8xl ${
           sobreEscuro ? "text-ambar-claro" : "text-petroleo"
         }`}
       >
         {numero}
       </p>
-      <p className="mt-3 max-w-sm text-lg leading-snug md:text-xl">{frase}</p>
+      <p className="mt-3 max-w-sm text-lg leading-snug font-medium">{frase}</p>
     </div>
   );
 }
@@ -47,7 +47,7 @@ export function GrupoNumeros({
 }: GrupoProps) {
   return (
     <div>
-      <div className={`grid gap-10 md:gap-12 ${colunas[itens.length] ?? ""}`}>
+      <div className={`grid gap-10 md:gap-8 ${colunas[itens.length] ?? ""}`}>
         {itens.map((item) => (
           <BigNumber key={item.frase} {...item} sobreEscuro={sobreEscuro} />
         ))}

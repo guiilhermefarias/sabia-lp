@@ -2,6 +2,7 @@ import { copy } from "@/content/copy";
 import { deskResearch } from "@/content/desk-research";
 import { valoresCopy } from "@/lib/dados";
 import { preencher } from "@/lib/formatar";
+import { Cartao } from "@/components/ui/Cartao";
 import { Secao } from "@/components/ui/Secao";
 
 // Bloco 3: a evidência científica. É declaração grande, não estatística.
@@ -9,34 +10,50 @@ import { Secao } from "@/components/ui/Secao";
 export function PorQuePessoa() {
   const { porQuePessoa } = copy;
   const estudo = deskResearch.G1;
+  const [factual, emocional] = porQuePessoa.comparativo;
   return (
-    <Secao
-      id="por-que-pessoa"
-      titulo={porQuePessoa.titulo}
-      largura="larga"
-      fundo="superficie"
-    >
-      <figure className="border-ambar max-w-4xl border-l-4 pl-6 md:pl-10">
-        <blockquote className="font-titulo text-2xl leading-snug font-medium md:text-4xl md:leading-[1.2]">
-          {porQuePessoa.declaracao}
-        </blockquote>
-        <figcaption className="text-petroleo mt-6 text-lg font-semibold">
-          {estudo.fonte}
-        </figcaption>
-      </figure>
+    <Secao id="por-que-pessoa" titulo={porQuePessoa.titulo}>
+      <div className="grid gap-5 md:grid-cols-2">
+        <Cartao variante="suave">
+          <p className="text-petroleo text-sm font-extrabold tracking-widest uppercase">
+            {factual.rotulo}
+          </p>
+          <h3 className="mt-2 text-3xl font-extrabold tracking-tight">
+            {factual.titulo}
+          </h3>
+          <p className="mt-2 text-lg">{factual.texto}</p>
+        </Cartao>
+        <Cartao variante="escuro">
+          <p className="text-ambar-claro text-sm font-extrabold tracking-widest uppercase">
+            {emocional.rotulo}
+          </p>
+          <h3 className="mt-2 text-3xl font-extrabold tracking-tight">
+            {emocional.titulo}
+          </h3>
+          <p className="mt-2 text-lg">{emocional.texto}</p>
+        </Cartao>
+      </div>
 
-      <div className="mt-12 max-w-2xl space-y-5 text-lg">
-        <p>{porQuePessoa.leitura}</p>
-        <p className="border-linha bg-fundo border p-5">
+      <Cartao className="mt-5 md:p-12">
+        <figure>
+          <blockquote className="max-w-4xl text-xl leading-snug font-bold md:text-3xl md:leading-[1.25]">
+            {porQuePessoa.declaracao}
+          </blockquote>
+          <figcaption className="text-petroleo mt-5 font-bold">
+            {estudo.fonte}
+          </figcaption>
+        </figure>
+        <p className="text-tinta-suave border-linha mt-6 max-w-3xl border-t pt-5 text-[0.95rem]">
           <strong>{copy.fontes.ressalva}</strong> {estudo.ressalva}
         </p>
-        <p className="text-tinta-suave">
-          {preencher(porQuePessoa.contexto, valoresCopy)}
-        </p>
-        <p className="font-titulo text-2xl leading-snug font-medium">
-          {porQuePessoa.fecho}
-        </p>
-      </div>
+      </Cartao>
+
+      <p className="text-tinta-suave mt-8 max-w-3xl">
+        {preencher(porQuePessoa.contexto, valoresCopy)}
+      </p>
+      <p className="mt-6 max-w-3xl text-xl font-bold md:text-2xl">
+        {porQuePessoa.fecho}
+      </p>
     </Secao>
   );
 }

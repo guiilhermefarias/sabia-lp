@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
-/* Direção visual B, "escritório sóbrio": off-white neutro, verde-petróleo
-   como cor principal e âmbar como acento. Sem modo escuro e sem gradiente. */
+/* Visual de produto de tecnologia: fonte sem serifa, cantos arredondados,
+   cartões brancos sobre off-white. Verde-petróleo como cor principal e
+   âmbar como acento. Sem modo escuro e sem gradiente. */
 @theme {
   --color-fundo: #f6f4ef;
   --color-superficie: #edeae2;
-  --color-linha: #d8d3c7;
-  --color-tinta: #1b2422;
+  --color-linha: #dedad0;
+  --color-tinta: #16201e;
   --color-tinta-suave: #535e5b;
   --color-petroleo: #134b49;
   --color-petroleo-escuro: #0d3836;
+  --color-petroleo-claro: #dfeae8;
   --color-ambar: #c98a2b;
   --color-ambar-claro: #edbe6a;
 
-  --font-titulo: var(--font-newsreader), Georgia, serif;
-  --font-texto: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-texto: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-cartao: 0 1px 2px rgb(22 32 30 / 0.04), 0 8px 24px rgb(22 32 30 / 0.06);
 }
 
 html {
@@ -39,7 +43,7 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-petroleo);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 /* Sobre o verde-petróleo, o foco precisa ser claro para ter contraste. */
@@ -50,5 +54,13 @@ body {
 /* Tratamento único das fotos: mesma temperatura e contraste em todas,
    para não parecerem colhidas de lugares diferentes. */
 .foto img {
-  filter: saturate(0.82) contrast(1.04) sepia(0.08);
+  filter: saturate(0.85) contrast(1.03) sepia(0.06);
+}
+
+/* Carrossel horizontal: esconde a barra de rolagem sem tirar a rolagem. */
+.sem-barra {
+  scrollbar-width: none;
+}
+.sem-barra::-webkit-scrollbar {
+  display: none;
 }

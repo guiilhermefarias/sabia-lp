@@ -22,7 +22,7 @@ export function Foto({
   foco = "object-center",
 }: Props) {
   return (
-    <div className={`foto relative overflow-hidden ${proporcao}`}>
+    <div className={`foto relative overflow-hidden rounded-3xl ${proporcao}`}>
       <Image
         src={imagem.arquivo}
         alt={imagem.descricao}

@@ -152,7 +152,7 @@ Não adicione dependência sem necessidade clara, e justifique qualquer adição
 - Acessibilidade: WCAG 2.1 AA, texto de 17px ou mais, contraste 4.5:1, alvos de 44px, teclado completo (incluindo o protótipo), `<label>` real, erros em `aria-live`, foco visível.
 - Desempenho: LCP abaixo de 2,0s em 4G simulado, sem biblioteca de animação, Lighthouse mobile de 95 ou mais (o CI falha abaixo de 90).
 - Mobile primeiro, a partir de 360px.
-- Design: sóbrio, adulto, confiável. Fundo off-white quente, sem fundo escuro, gradiente ou vidro fosco. Tipografia carrega o design. No máximo três cores além dos neutros. Espaçamento generoso. Sem ícone genérico de biblioteca. Marca: o sabiá, em símbolo simples e discreto.
+- Design: adulto, confiável, com cara de produto de tecnologia real (decisão do Guilherme em 30/11/2026, no lugar do "sóbrio de escritório" do briefing). Fundo off-white quente, cartões brancos arredondados, sem fundo escuro de página, gradiente ou vidro fosco. Pouco texto: prefira cartões curtos, fotos e o carrossel lateral a parágrafos. No máximo três cores além dos neutros. Ícones próprios em `components/ui/Icone.tsx`, sem biblioteca. Marca: o sabiá, em símbolo simples e discreto.
 
 ## GitHub
 
@@ -186,7 +186,7 @@ npm run build      # build de produção
 
 ## Decisões já tomadas
 
-- Direção visual B, "escritório sóbrio": off-white neutro, verde-petróleo como cor principal e âmbar como acento, Newsreader nos títulos e Source Sans 3 no texto. Cores em `app/globals.css`. O âmbar não tem contraste para texto sobre fundo claro: use só em filetes e, como texto, apenas sobre o verde-petróleo.
+- Direção visual atual: off-white neutro, verde-petróleo como cor principal e âmbar como acento, Plus Jakarta Sans em tudo (títulos em extrabold), cantos arredondados (`rounded-3xl` nos cartões e fotos, `rounded-full` nos botões), barra de navegação fixa no topo e "Como funciona" em carrossel com rolagem lateral (`components/ui/Carrossel.tsx`, só CSS scroll-snap). Cores em `app/globals.css`. O âmbar não tem contraste para texto sobre fundo claro: use só em detalhes e, como texto, apenas sobre o verde-petróleo. O selo "Projeto em validação. Nada está à venda." continua no hero: é restrição do briefing.
 - O verde-petróleo aparece como fundo só no caminho corporativo (seção "para empresas" e cartão), como destaque próprio. O resto da página é claro.
 - Domínio: subdomínio da Vercel.
 - Caminho corporativo: contato manual, sem link de agendamento.

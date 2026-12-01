@@ -33,6 +33,22 @@ export const imagens = {
     autor: "@dylanferreira, no Unsplash",
     licenca: licencaUnsplash,
   },
+  passoDescrever: {
+    arquivo: "/img/passo-descrever.jpg",
+    descricao:
+      "Mulher de óculos e cabelo escuro escrevendo em um notebook, sentada à mesa de casa.",
+    origem: "https://unsplash.com/photos/VzDWL6A2uYw",
+    autor: "@bb009x, no Unsplash",
+    licenca: licencaUnsplash,
+  },
+  passoCuradoria: {
+    arquivo: "/img/passo-curadoria.jpg",
+    descricao:
+      "Homem grisalho de óculos e barba lendo a tela do computador enquanto faz anotações em um caderno.",
+    origem: "https://unsplash.com/photos/Z6ogoeso9BI",
+    autor: "@silverkblack, no Unsplash",
+    licenca: licencaUnsplash,
+  },
   lideranca: {
     arquivo: "/img/lideranca.jpg",
     descricao:
