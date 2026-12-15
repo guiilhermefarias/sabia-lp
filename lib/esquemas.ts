@@ -13,6 +13,7 @@ import {
   type CaminhoId,
   type Opcao,
 } from "@/content/formularios";
+import { exclusao } from "@/content/exclusao";
 
 // Regras de validação dos formulários. As mesmas regras rodam duas vezes:
 // no navegador (para avisar a pessoa na hora) e no servidor (que é quem
@@ -64,6 +65,12 @@ export const esquemas = {
     consentimento,
   }),
 } satisfies Record<CaminhoId, z.ZodType>;
+
+// Pedido de exclusão de dados (/excluir-dados): só o e-mail e a concordância.
+export const esquemaExclusao = z.object({
+  email,
+  consentimento: z.literal(true, { error: exclusao.erroConsentimento }),
+});
 
 // Informações que acompanham o envio, sem dado pessoal além do que a
 // própria pessoa digitou no formulário.

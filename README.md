@@ -51,6 +51,19 @@ A chave `service_role` dá acesso total ao banco. Ela nunca vai para o GitHub, p
 
 Sem essas variáveis, os formulários abrem, mas o envio responde "cadastro temporariamente indisponível".
 
+## Privacidade e pedidos de exclusão
+
+- O aviso de privacidade fica em `/privacidade` e o texto em `content/privacidade.ts`.
+- E-mail de contato, prazo de guarda e prazo de resposta ficam em `content/site.ts`. Enquanto estiverem `null`, a página mostra "em definição".
+- Pedidos feitos em `/excluir-dados` caem na tabela `pedidos_exclusao` do Supabase (criada por `supabase/migrations/0002_pedidos_exclusao.sql`).
+
+Como atender um pedido:
+
+1. No Supabase, abra **Table Editor > pedidos_exclusao** e veja as linhas com `atendido` = false.
+2. Procure o e-mail nas tabelas `leads_demanda`, `leads_mentor` e `leads_empresa` e apague as linhas encontradas.
+3. Volte ao pedido, marque `atendido` = true e preencha `atendido_em`.
+4. Responda à pessoa por e-mail confirmando, dentro do prazo publicado.
+
 ## Como ler o painel e exportar os dados
 
 A rota `/painel` chega na Fase 4. Esta seção será escrita junto com ela.

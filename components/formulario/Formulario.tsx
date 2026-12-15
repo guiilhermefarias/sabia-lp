@@ -138,7 +138,20 @@ export function Formulario({ caminho }: Props) {
             aria-describedby={erros.consentimento ? "erro-consentimento" : undefined}
             className="accent-petroleo mt-1 h-6 w-6 shrink-0"
           />
-          <span>{comum.consentimento}</span>
+          <span>
+            {comum.consentimento.antes}
+            {/* Nova aba: a pessoa lê o aviso sem perder o que já preencheu. */}
+            <a
+              href="/privacidade"
+              target="_blank"
+              rel="noopener"
+              className="text-petroleo font-bold underline"
+            >
+              {comum.consentimento.link}
+              <span className="sr-only"> {comum.consentimento.novaAba}</span>
+            </a>
+            {comum.consentimento.depois}
+          </span>
         </label>
         {erros.consentimento ? (
           <Erro id="erro-consentimento">{erros.consentimento}</Erro>
