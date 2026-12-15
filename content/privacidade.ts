@@ -50,7 +50,7 @@ export const privacidade = {
         "Um identificador anônimo da visita, criado no seu navegador e apagado quando a aba fecha.",
         "A origem da visita, quando existe: o site de onde você veio e as marcações de campanha do link (UTM).",
       ],
-      ip: "Seu endereço IP não é guardado. Para barrar envios automáticos em massa, guardamos por tempo limitado apenas um código embaralhado derivado dele, que não permite recuperar o endereço original.",
+      ip: "Seu endereço IP não é guardado. Para barrar envios automáticos em massa, guardamos apenas um código embaralhado derivado dele, que não permite recuperar o endereço original.",
     },
   },
 } as const;
