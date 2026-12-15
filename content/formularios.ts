@@ -93,8 +93,15 @@ export const origens = [
 
 export const formularios = {
   comum: {
-    consentimento:
-      "Concordo com o uso dos meus dados apenas nesta pesquisa e para falar comigo sobre o projeto. Sei que posso pedir a exclusão a qualquer momento.",
+    // A redação é uma só; está em três partes para "uso dos meus dados"
+    // virar link para o aviso de privacidade.
+    consentimento: {
+      antes: "Concordo com o ",
+      link: "uso dos meus dados",
+      depois:
+        " apenas nesta pesquisa e para falar comigo sobre o projeto. Sei que posso pedir a exclusão a qualquer momento.",
+      novaAba: "(abre o aviso de privacidade em nova aba)",
+    },
     opcional: "opcional",
     enviando: "Enviando…",
     voltar: "Voltar para a página",

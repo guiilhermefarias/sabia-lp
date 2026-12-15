@@ -3,8 +3,7 @@ import { site } from "@/content/site";
 import { Pendente } from "@/components/ui/Pendente";
 import { Simbolo } from "@/components/ui/Simbolo";
 
-// Os links para /privacidade, /excluir-dados e /aprendizados entram na Fase 5,
-// junto com as páginas.
+// O link para /aprendizados entra junto com a página, na Fase 5.
 export function Rodape() {
   const { rodape } = copy;
   return (

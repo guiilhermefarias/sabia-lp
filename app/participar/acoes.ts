@@ -1,7 +1,5 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { headers } from "next/headers";
 import { formularios, type CaminhoId } from "@/content/formularios";
 import {
   ehCaminho,
@@ -10,6 +8,7 @@ import {
   esquemas,
   type Meta,
 } from "@/lib/esquemas";
+import { passouDoLimite, TEMPO_MINIMO_MS } from "@/lib/antirrobo";
 import { banco, bancoConfigurado } from "@/lib/supabase";
 
 // Recebe o envio de um formulário, confere tudo de novo no servidor e grava.
@@ -20,22 +19,12 @@ export type Resultado =
   | { ok: false; mensagem: string; erros?: Record<string, string> };
 
 const e = formularios.comum.erros;
-const LIMITE_POR_HORA = 5;
-const TEMPO_MINIMO_MS = 3000;
 
 const tabelas: Record<CaminhoId, string> = {
   decisao: "leads_demanda",
   conselheiro: "leads_mentor",
   empresa: "leads_empresa",
 };
-
-async function ipEmbaralhado(): Promise<string> {
-  const cabecalhos = await headers();
-  const ip =
-    cabecalhos.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "desconhecido";
-  const sal = process.env.RATE_LIMIT_SALT ?? "";
-  return createHash("sha256").update(`${sal}:${ip}`).digest("hex");
-}
 
 export async function enviarCadastro(
   caminho: string,
@@ -60,15 +49,7 @@ export async function enviarCadastro(
   if (!bancoConfigurado()) return { ok: false, mensagem: e.indisponivel };
 
   try {
-    const ipHash = await ipEmbaralhado();
-    const umaHoraAtras = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const { count } = await banco()
-      .from("limites_envio")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ipHash)
-      .gte("criado_em", umaHoraAtras);
-    if ((count ?? 0) >= LIMITE_POR_HORA) return { ok: false, mensagem: e.excesso };
-    await banco().from("limites_envio").insert({ ip_hash: ipHash });
+    if (await passouDoLimite()) return { ok: false, mensagem: e.excesso };
 
     const comum = {
       origem_cta: meta.data.origem,

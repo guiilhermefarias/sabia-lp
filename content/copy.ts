@@ -358,6 +358,8 @@ export const copy = {
       { texto: "Quanto custa", destino: "/#preco" },
       { texto: "Para empresas", destino: "/#para-empresas" },
       { texto: "Perguntas frequentes", destino: "/#faq" },
+      { texto: "Privacidade", destino: "/privacidade" },
+      { texto: "Excluir meus dados", destino: "/excluir-dados?origem=rodape" },
     ],
     privacidade:
       "Seus dados são usados apenas nesta pesquisa e para falar com você sobre o projeto. Não são vendidos nem compartilhados.",

@@ -13,6 +13,23 @@ export const site = {
   // Contato manual: o grupo responde por e-mail a cada lead corporativo.
   linkAgendamento: null as string | null,
 
+  // Privacidade (LGPD). Regra: nada aqui é inventado.
+  // null = PENDENTE, a decidir pelo grupo. A página /privacidade mostra
+  // "em definição" enquanto o valor for null.
+  privacidade: {
+    // Onde o banco (Supabase) guarda os dados. Conferido no painel do projeto.
+    regiaoBanco: "São Paulo, Brasil",
+    // Decisão do Guilherme em 14/12/2026. Frase completa, que entra depois
+    // de "Guardamos os seus dados". Quando a data da banca for conhecida,
+    // vale acrescentar: ", prevista para <mês e ano>".
+    retencao: "até 30 dias depois da apresentação final do TCC" as string | null,
+    // Prazo, em dias, para responder a pedidos (decisão de 14/12/2026).
+    prazoRespostaDias: 15 as number | null,
+    // O código embaralhado do IP (antirrobô) é apagado depois deste prazo.
+    horasCodigoIp: 24,
+    atualizadoEm: "14 de dezembro de 2026",
+  },
+
   vinculoAcademico:
     "Projeto acadêmico em fase de validação, vinculado ao MBA em AI Leadership da FIAP, sem operação comercial.",
 } as const;
