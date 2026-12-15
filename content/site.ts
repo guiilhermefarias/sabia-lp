@@ -7,8 +7,9 @@ export const site = {
   descricao:
     "Antes de decidir, converse com quem já passou por isso. Projeto em validação.",
 
-  // PENDENTE: confirmar com o grupo
-  emailEncarregado: null as string | null,
+  // Provisório (decisão do Guilherme em 14/12/2026): e-mail pessoal dele,
+  // até o grupo criar um endereço próprio do projeto.
+  emailEncarregado: "guiilhermefarias@gmail.com" as string | null,
 
   // Contato manual: o grupo responde por e-mail a cada lead corporativo.
   linkAgendamento: null as string | null,
